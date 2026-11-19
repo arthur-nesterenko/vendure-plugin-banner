@@ -142,7 +142,7 @@ query {
 
 A `Banner` is global. Each channel has **one ordered list** of banners, and the storefront shows the one that wins right now.
 
-Marketers manage it on the **Banners** page: drag banners into order (keyboard accessible), optionally give a banner a start and end date, and press **Save order**. The live banner is highlighted, and scheduled, upcoming, expired and disabled ones are badged. Overlapping dates are flagged before saving.
+Marketers manage it on the **Banners** page, in the **Order by channel** tab (linkable as `/banners?tab=order`; the first tab is the banner list). Pick the channel when the store has several, drag banners into order (keyboard accessible), optionally give a banner a start and end date, and press **Save order**. The live banner is highlighted, and scheduled, upcoming, expired and disabled ones are badged. Overlapping dates are flagged before saving.
 
 How the winner is chosen (UTC, `startsAt <= now < endsAt`):
 
