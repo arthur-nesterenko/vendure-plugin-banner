@@ -84,70 +84,54 @@ export const adminApiExtensions = gql`
         id: ID!
     }
 
+    enum BannerConfigurationItemStatus {
+        "Live now, in the default order"
+        ACTIVE
+        "Live now because its schedule is open"
+        SCHEDULED_OVERRIDE_ACTIVE
+        "Scheduled for the future"
+        UPCOMING
+        "Schedule has ended"
+        EXPIRED
+        "Eligible, shown when nothing above it applies"
+        QUEUED_FALLBACK
+        "The banner itself is disabled"
+        BANNER_DISABLED
+    }
+
     type BannerConfigurationItem {
         id: ID!
         banner: Banner!
         position: Int!
-        enabled: Boolean!
         startsAt: DateTime
         endsAt: DateTime
+        status: BannerConfigurationItemStatus!
     }
 
     type BannerConfiguration implements Node {
         id: ID!
         createdAt: DateTime!
         updatedAt: DateTime!
-        name: String!
-        enabled: Boolean!
-        allChannels: Boolean!
-        priority: Int!
-        startsAt: DateTime
-        endsAt: DateTime
-        channels: [Channel!]!
+        channel: Channel!
         items: [BannerConfigurationItem!]!
+        "The item shown on the storefront right now, computed at request time"
+        activeItemId: ID
     }
-
-    type BannerConfigurationList implements PaginatedList {
-        items: [BannerConfiguration!]!
-        totalItems: Int!
-    }
-
-    input BannerConfigurationListOptions
 
     input BannerConfigurationItemInput {
         bannerId: ID!
-        position: Int
-        enabled: Boolean
         startsAt: DateTime
         endsAt: DateTime
     }
 
-    input CreateBannerConfigurationInput {
-        name: String!
-        enabled: Boolean
-        allChannels: Boolean
-        channelIds: [ID!]
-        priority: Int
-        startsAt: DateTime
-        endsAt: DateTime
-        items: [BannerConfigurationItemInput!]
-    }
-
-    input UpdateBannerConfigurationInput {
-        id: ID!
-        name: String
-        enabled: Boolean
-        allChannels: Boolean
-        channelIds: [ID!]
-        priority: Int
-        startsAt: DateTime
-        endsAt: DateTime
-        items: [BannerConfigurationItemInput!]
+    input SaveBannerConfigurationInput {
+        channelId: ID!
+        "Ordered list, first is the default. Replaces the stored list."
+        items: [BannerConfigurationItemInput!]!
     }
 
     extend type Query {
-        bannerConfigurations(options: BannerConfigurationListOptions): BannerConfigurationList!
-        bannerConfiguration(id: ID!): BannerConfiguration
+        bannerConfiguration(channelId: ID!): BannerConfiguration
         banners(options: BannerListOptions): BannerList!
         banner(id: ID!): Banner
     }
@@ -157,9 +141,7 @@ export const adminApiExtensions = gql`
         createBanner(input: CreateBannerInput!): Banner!
         deleteBanner(input: DeleteBannerInput!): Boolean!
         deleteBannerSection(input: DeleteBannerSectionInput!): Boolean!
-        createBannerConfiguration(input: CreateBannerConfigurationInput!): BannerConfiguration!
-        updateBannerConfiguration(input: UpdateBannerConfigurationInput!): BannerConfiguration!
-        deleteBannerConfiguration(id: ID!): Boolean!
+        saveBannerConfiguration(input: SaveBannerConfigurationInput!): BannerConfiguration!
     }
 `;
 

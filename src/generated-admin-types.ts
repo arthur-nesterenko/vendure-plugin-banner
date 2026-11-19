@@ -429,79 +429,45 @@ export type Banner = Node & {
 
 export type BannerConfiguration = Node & {
   __typename?: 'BannerConfiguration';
-  allChannels: Scalars['Boolean']['output'];
-  channels: Array<Channel>;
+  /** The item shown on the storefront right now, computed at request time */
+  activeItemId?: Maybe<Scalars['ID']['output']>;
+  channel: Channel;
   createdAt: Scalars['DateTime']['output'];
-  enabled: Scalars['Boolean']['output'];
-  endsAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['ID']['output'];
   items: Array<BannerConfigurationItem>;
-  name: Scalars['String']['output'];
-  priority: Scalars['Int']['output'];
-  startsAt?: Maybe<Scalars['DateTime']['output']>;
   updatedAt: Scalars['DateTime']['output'];
-};
-
-export type BannerConfigurationFilterParameter = {
-  _and?: InputMaybe<Array<BannerConfigurationFilterParameter>>;
-  _or?: InputMaybe<Array<BannerConfigurationFilterParameter>>;
-  allChannels?: InputMaybe<BooleanOperators>;
-  createdAt?: InputMaybe<DateOperators>;
-  enabled?: InputMaybe<BooleanOperators>;
-  endsAt?: InputMaybe<DateOperators>;
-  id?: InputMaybe<IdOperators>;
-  name?: InputMaybe<StringOperators>;
-  priority?: InputMaybe<NumberOperators>;
-  startsAt?: InputMaybe<DateOperators>;
-  updatedAt?: InputMaybe<DateOperators>;
 };
 
 export type BannerConfigurationItem = {
   __typename?: 'BannerConfigurationItem';
   banner: Banner;
-  enabled: Scalars['Boolean']['output'];
   endsAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['ID']['output'];
   position: Scalars['Int']['output'];
   startsAt?: Maybe<Scalars['DateTime']['output']>;
+  status: BannerConfigurationItemStatus;
 };
 
 export type BannerConfigurationItemInput = {
   bannerId: Scalars['ID']['input'];
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
   endsAt?: InputMaybe<Scalars['DateTime']['input']>;
-  position?: InputMaybe<Scalars['Int']['input']>;
   startsAt?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
-export type BannerConfigurationList = PaginatedList & {
-  __typename?: 'BannerConfigurationList';
-  items: Array<BannerConfiguration>;
-  totalItems: Scalars['Int']['output'];
-};
-
-export type BannerConfigurationListOptions = {
-  /** Allows the results to be filtered */
-  filter?: InputMaybe<BannerConfigurationFilterParameter>;
-  /** Specifies whether multiple top-level "filter" fields should be combined with a logical AND or OR operation. Defaults to AND. */
-  filterOperator?: InputMaybe<LogicalOperator>;
-  /** Skips the first n results, for use in pagination */
-  skip?: InputMaybe<Scalars['Int']['input']>;
-  /** Specifies which properties to sort the results by */
-  sort?: InputMaybe<BannerConfigurationSortParameter>;
-  /** Takes n results, for use in pagination */
-  take?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type BannerConfigurationSortParameter = {
-  createdAt?: InputMaybe<SortOrder>;
-  endsAt?: InputMaybe<SortOrder>;
-  id?: InputMaybe<SortOrder>;
-  name?: InputMaybe<SortOrder>;
-  priority?: InputMaybe<SortOrder>;
-  startsAt?: InputMaybe<SortOrder>;
-  updatedAt?: InputMaybe<SortOrder>;
-};
+export enum BannerConfigurationItemStatus {
+  /** Live now, in the default order */
+  ACTIVE = 'ACTIVE',
+  /** The banner itself is disabled */
+  BANNER_DISABLED = 'BANNER_DISABLED',
+  /** Schedule has ended */
+  EXPIRED = 'EXPIRED',
+  /** Eligible, shown when nothing above it applies */
+  QUEUED_FALLBACK = 'QUEUED_FALLBACK',
+  /** Live now because its schedule is open */
+  SCHEDULED_OVERRIDE_ACTIVE = 'SCHEDULED_OVERRIDE_ACTIVE',
+  /** Scheduled for the future */
+  UPCOMING = 'UPCOMING'
+}
 
 export type BannerFilterParameter = {
   _and?: InputMaybe<Array<BannerFilterParameter>>;
@@ -1070,17 +1036,6 @@ export type CreateAssetInput = {
 };
 
 export type CreateAssetResult = Asset | MimeTypeError;
-
-export type CreateBannerConfigurationInput = {
-  allChannels?: InputMaybe<Scalars['Boolean']['input']>;
-  channelIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
-  items?: InputMaybe<Array<BannerConfigurationItemInput>>;
-  name: Scalars['String']['input'];
-  priority?: InputMaybe<Scalars['Int']['input']>;
-  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
-};
 
 export type CreateBannerInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3118,7 +3073,6 @@ export type Mutation = {
   /** Create a new Asset */
   createAssets: Array<CreateAssetResult>;
   createBanner: Banner;
-  createBannerConfiguration: BannerConfiguration;
   /** Create a new Channel */
   createChannel: CreateChannelResult;
   /** Create a new Collection */
@@ -3178,7 +3132,6 @@ export type Mutation = {
   /** Delete multiple Assets */
   deleteAssets: DeletionResponse;
   deleteBanner: Scalars['Boolean']['output'];
-  deleteBannerConfiguration: Scalars['Boolean']['output'];
   deleteBannerSection: Scalars['Boolean']['output'];
   /** Delete a Channel */
   deleteChannel: DeletionResponse;
@@ -3329,6 +3282,7 @@ export type Mutation = {
   rotateApiKey: RotateApiKeyResult;
   runPendingSearchIndexUpdates: Success;
   runScheduledTask: Success;
+  saveBannerConfiguration: BannerConfiguration;
   setCustomerForDraftOrder: SetCustomerForDraftOrderResult;
   /** Sets the billing address for a draft Order */
   setDraftOrderBillingAddress: Order;
@@ -3363,7 +3317,6 @@ export type Mutation = {
   /** Update an existing Asset */
   updateAsset: Asset;
   updateBanner: Banner;
-  updateBannerConfiguration: BannerConfiguration;
   /** Update an existing Channel */
   updateChannel: UpdateChannelResult;
   /** Update an existing Collection */
@@ -3574,11 +3527,6 @@ export type MutationCreateBannerArgs = {
 };
 
 
-export type MutationCreateBannerConfigurationArgs = {
-  input: CreateBannerConfigurationInput;
-};
-
-
 export type MutationCreateChannelArgs = {
   input: CreateChannelInput;
 };
@@ -3728,11 +3676,6 @@ export type MutationDeleteAssetsArgs = {
 
 export type MutationDeleteBannerArgs = {
   input: DeleteBannerInput;
-};
-
-
-export type MutationDeleteBannerConfigurationArgs = {
-  id: Scalars['ID']['input'];
 };
 
 
@@ -4097,6 +4040,11 @@ export type MutationRunScheduledTaskArgs = {
 };
 
 
+export type MutationSaveBannerConfigurationArgs = {
+  input: SaveBannerConfigurationInput;
+};
+
+
 export type MutationSetCustomerForDraftOrderArgs = {
   customerId?: InputMaybe<Scalars['ID']['input']>;
   input?: InputMaybe<CreateCustomerInput>;
@@ -4208,11 +4156,6 @@ export type MutationUpdateAssetArgs = {
 
 export type MutationUpdateBannerArgs = {
   input: UpdateBannerInput;
-};
-
-
-export type MutationUpdateBannerConfigurationArgs = {
-  input: UpdateBannerConfigurationInput;
 };
 
 
@@ -5706,7 +5649,6 @@ export type Query = {
   assets: AssetList;
   banner?: Maybe<Banner>;
   bannerConfiguration?: Maybe<BannerConfiguration>;
-  bannerConfigurations: BannerConfigurationList;
   banners: BannerList;
   channel?: Maybe<Channel>;
   channels: ChannelList;
@@ -5832,12 +5774,7 @@ export type QueryBannerArgs = {
 
 
 export type QueryBannerConfigurationArgs = {
-  id: Scalars['ID']['input'];
-};
-
-
-export type QueryBannerConfigurationsArgs = {
-  options?: InputMaybe<BannerConfigurationListOptions>;
+  channelId: Scalars['ID']['input'];
 };
 
 
@@ -6403,6 +6340,12 @@ export type Sale = Node & StockMovement & {
   quantity: Scalars['Int']['output'];
   type: StockMovementType;
   updatedAt: Scalars['DateTime']['output'];
+};
+
+export type SaveBannerConfigurationInput = {
+  channelId: Scalars['ID']['input'];
+  /** Ordered list, first is the default. Replaces the stored list. */
+  items: Array<BannerConfigurationItemInput>;
 };
 
 export type ScheduledTask = {
@@ -7217,18 +7160,6 @@ export type UpdateAssetInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   translations?: InputMaybe<Array<AssetTranslationInput>>;
-};
-
-export type UpdateBannerConfigurationInput = {
-  allChannels?: InputMaybe<Scalars['Boolean']['input']>;
-  channelIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
-  id: Scalars['ID']['input'];
-  items?: InputMaybe<Array<BannerConfigurationItemInput>>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  priority?: InputMaybe<Scalars['Int']['input']>;
-  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type UpdateBannerInput = {

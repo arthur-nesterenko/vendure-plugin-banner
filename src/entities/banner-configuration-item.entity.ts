@@ -6,7 +6,9 @@ import { BannerConfiguration } from './banner-configuration.entity';
 
 /**
  * @description
- * An ordered reference from a {@link BannerConfiguration} to a {@link Banner}.
+ * A banner placed in a {@link BannerConfiguration}. `position` is the order
+ * (lowest first). `startsAt` / `endsAt` optionally time-box the banner, in
+ * which case it overrides the order while its window is open.
  *
  * @category Entities
  */
@@ -19,14 +21,11 @@ export class BannerConfigurationItem extends VendureEntity {
     @ManyToOne(() => BannerConfiguration, c => c.items, { onDelete: 'CASCADE' })
     configuration: BannerConfiguration;
 
-    @ManyToOne(() => Banner, { onDelete: 'CASCADE', eager: false })
+    @ManyToOne(() => Banner, { onDelete: 'CASCADE' })
     banner: Banner;
 
     @Column({ type: 'int', default: 0 })
     position: number;
-
-    @Column({ default: true })
-    enabled: boolean;
 
     @Column({ type: Date, nullable: true })
     startsAt: Date | null;

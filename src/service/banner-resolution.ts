@@ -1,84 +1,90 @@
 import { ID, UserInputError } from '@vendure/core';
 
-export interface Schedulable {
+export type BannerItemStatus =
+    | 'ACTIVE'
+    | 'SCHEDULED_OVERRIDE_ACTIVE'
+    | 'UPCOMING'
+    | 'EXPIRED'
+    | 'QUEUED_FALLBACK'
+    | 'BANNER_DISABLED';
+
+export interface Schedule {
     startsAt?: Date | null;
     endsAt?: Date | null;
 }
 
-export interface ResolvableItem extends Schedulable {
+export interface ResolvableItem extends Schedule {
     id: ID;
     position: number;
-    enabled: boolean;
     banner: { id: ID; enabled: boolean };
 }
 
-export interface ResolvableConfiguration extends Schedulable {
-    id: ID;
-    enabled: boolean;
-    allChannels: boolean;
-    priority: number;
-    channelIds: ID[];
-    items: ResolvableItem[];
-}
+const byPosition = (a: ResolvableItem, b: ResolvableItem) =>
+    a.position - b.position || Number(a.id) - Number(b.id);
 
-const cmpId = (a: ID, b: ID) => Number(a) - Number(b) || String(a).localeCompare(String(b));
+const isScheduled = (s: Schedule) => !!(s.startsAt && s.endsAt);
 
-/** Half-open UTC window: startsAt <= now < endsAt. Missing bound = open. */
-export function isWithinWindow({ startsAt, endsAt }: Schedulable, now: Date): boolean {
-    const t = now.getTime();
-    return (!startsAt || startsAt.getTime() <= t) && (!endsAt || t < endsAt.getTime());
-}
+/** Half-open UTC window: startsAt <= now < endsAt. */
+export const isWithinWindow = (s: Schedule, now: Date): boolean =>
+    isScheduled(s) && s.startsAt!.getTime() <= now.getTime() && now.getTime() < s.endsAt!.getTime();
 
 /**
- * Pure resolution of the banner to show on `channelId` at `now`.
- * Channel-specific configs beat all-channel ones; then priority desc, id asc.
- * Within a config: items by position asc, id asc; first eligible wins, else
- * fall through to the next config. Returns the winning item or undefined.
+ * Single source of truth for "which banner is live" and each item's status.
+ * 1. Only items whose banner is enabled are candidates.
+ * 2. A scheduled item inside its window wins (lowest position if data is bad).
+ * 3. Otherwise the first unscheduled candidate wins; out-of-window scheduled items are skipped.
  */
-export function resolveActiveItem<C extends ResolvableConfiguration>(
-    configs: C[],
-    channelId: ID,
+export function resolveItems<T extends ResolvableItem>(
+    items: T[],
     now: Date,
-): C['items'][number] | undefined {
-    const applicable = configs
-        .filter(
-            c =>
-                c.enabled &&
-                isWithinWindow(c, now) &&
-                (c.allChannels || c.channelIds.some(id => String(id) === String(channelId))),
-        )
-        .sort(
-            (a, b) =>
-                Number(a.allChannels) - Number(b.allChannels) || b.priority - a.priority || cmpId(a.id, b.id),
-        );
-    for (const config of applicable) {
-        const item = [...config.items]
-            .sort((a, b) => a.position - b.position || cmpId(a.id, b.id))
-            .find(i => i.enabled && isWithinWindow(i, now) && i.banner.enabled);
-        if (item) return item;
+): { active: T | undefined; statuses: Map<ID, BannerItemStatus> } {
+    const sorted = [...items].sort(byPosition);
+    const candidates = sorted.filter(i => i.banner.enabled);
+    const active = candidates.find(i => isWithinWindow(i, now)) ?? candidates.find(i => !isScheduled(i));
+    const statuses = new Map<ID, BannerItemStatus>();
+    for (const item of sorted) {
+        let status: BannerItemStatus;
+        if (!item.banner.enabled) status = 'BANNER_DISABLED';
+        else if (item === active) status = isScheduled(item) ? 'SCHEDULED_OVERRIDE_ACTIVE' : 'ACTIVE';
+        else if (isScheduled(item) && !isWithinWindow(item, now)) {
+            status = now.getTime() < item.startsAt!.getTime() ? 'UPCOMING' : 'EXPIRED';
+        } else status = 'QUEUED_FALLBACK';
+        statuses.set(item.id, status);
     }
-    return undefined;
+    return { active, statuses };
 }
 
-export interface ConfigurationValidationInput extends Schedulable {
-    allChannels: boolean;
-    channelIds: ID[];
-    items?: Schedulable[];
+export interface ItemValidationInput extends Schedule {
+    bannerId: ID;
 }
 
-/** Throws UserInputError on an invalid date range or ambiguous channel assignment. */
-export function validateBannerConfiguration(input: ConfigurationValidationInput): void {
-    const range = (s: Schedulable, what: string) => {
-        if (s.startsAt && s.endsAt && s.startsAt.getTime() >= s.endsAt.getTime()) {
-            throw new UserInputError(`${what}: startsAt must be before endsAt`);
+/** Save-time validation. Throws UserInputError with a message the marketer can act on. */
+export function validateBannerItems(items: ItemValidationInput[]): void {
+    const seen = new Set<string>();
+    items.forEach((item, i) => {
+        const label = `Banner ${i + 1}`;
+        if (seen.has(String(item.bannerId))) {
+            throw new UserInputError(`${label}: the same banner is listed twice`);
         }
-    };
-    range(input, 'Configuration');
-    input.items?.forEach((item, i) => range(item, `Item ${i + 1}`));
-    if (input.allChannels && input.channelIds.length > 0) {
-        throw new UserInputError('A configuration cannot be allChannels and also list channelIds');
-    }
-    if (!input.allChannels && input.channelIds.length === 0) {
-        throw new UserInputError('A configuration must be allChannels or list at least one channel');
+        seen.add(String(item.bannerId));
+        if (!item.startsAt !== !item.endsAt) {
+            throw new UserInputError(`${label}: set both a start and an end date, or neither`);
+        }
+        if (item.startsAt && item.endsAt && item.startsAt.getTime() >= item.endsAt.getTime()) {
+            throw new UserInputError(`${label}: the start date must be before the end date`);
+        }
+    });
+    const scheduled = items.map((s, i) => ({ s, i })).filter(({ s }) => isScheduled(s));
+    for (let a = 0; a < scheduled.length; a++) {
+        for (let b = a + 1; b < scheduled.length; b++) {
+            const x = scheduled[a].s;
+            const y = scheduled[b].s;
+            // half-open: back-to-back (x.endsAt == y.startsAt) is allowed
+            if (x.startsAt!.getTime() < y.endsAt!.getTime() && y.startsAt!.getTime() < x.endsAt!.getTime()) {
+                throw new UserInputError(
+                    `Banner ${scheduled[a].i + 1} and banner ${scheduled[b].i + 1} have overlapping schedules`,
+                );
+            }
+        }
     }
 }

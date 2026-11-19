@@ -1,50 +1,36 @@
 import { Injectable } from '@nestjs/common';
 import {
-    assertFound,
     Channel,
     EventBus,
     ID,
-    ListQueryBuilder,
-    PaginatedList,
     RelationPaths,
     RequestContext,
     TransactionalConnection,
     UserInputError,
 } from '@vendure/core';
-import { In } from 'typeorm';
 import { Banner } from '../entities/banner.entity';
 import { BannerConfiguration } from '../entities/banner-configuration.entity';
 import { BannerConfigurationItem } from '../entities/banner-configuration-item.entity';
 import { BannerConfigurationEvent } from '../events/banner-configuration.event';
 import { BannerService } from './banner.service';
-import { resolveActiveItem, validateBannerConfiguration } from './banner-resolution';
+import { BannerItemStatus, resolveItems, validateBannerItems } from './banner-resolution';
 
-export interface BannerConfigurationItemInput {
-    bannerId: ID;
-    position?: number | null;
-    enabled?: boolean | null;
-    startsAt?: Date | null;
-    endsAt?: Date | null;
+export interface SaveBannerConfigurationInput {
+    channelId: ID;
+    items: Array<{ bannerId: ID; startsAt?: Date | null; endsAt?: Date | null }>;
 }
 
-export interface BannerConfigurationInput {
-    name: string;
-    enabled?: boolean | null;
-    allChannels?: boolean | null;
-    channelIds?: ID[] | null;
-    priority?: number | null;
-    startsAt?: Date | null;
-    endsAt?: Date | null;
-    items?: BannerConfigurationItemInput[] | null;
-}
+export type BannerConfigurationView = BannerConfiguration & {
+    activeItemId: ID | null;
+    items: Array<BannerConfigurationItem & { status: BannerItemStatus }>;
+};
 
-const RELATIONS = ['channels', 'items', 'items.banner'];
+const RELATIONS = ['channel', 'items', 'items.banner'];
 
 /**
  * @description
- * Manages {@link BannerConfiguration}s and resolves the active banner for a
- * request. Resolution is evaluated per request against the database: no cache,
- * no scheduler.
+ * One ordered banner list per channel, and the request-time resolution of the
+ * banner to show. No cache, no scheduler: schedules are evaluated per request.
  *
  * @category Services
  */
@@ -53,147 +39,88 @@ export class BannerConfigurationService {
     /** @internal */
     constructor(
         private connection: TransactionalConnection,
-        private listQueryBuilder: ListQueryBuilder,
         private eventBus: EventBus,
         private bannerService: BannerService,
     ) {}
 
-    async findAll(ctx: RequestContext, options?: any): Promise<PaginatedList<BannerConfiguration>> {
-        const [items, totalItems] = await this.listQueryBuilder
-            .build<BannerConfiguration>(BannerConfiguration, options || undefined, {
-                ctx,
-                relations: RELATIONS,
-            })
-            .getManyAndCount();
-        return { items: items.map(sortItems), totalItems };
-    }
-
-    async findOne(ctx: RequestContext, id: ID): Promise<BannerConfiguration | null> {
-        const config = await this.connection
-            .getRepository(ctx, BannerConfiguration)
-            .findOne({ where: { id }, relations: RELATIONS });
-        return config ? sortItems(config) : null;
-    }
-
-    async create(ctx: RequestContext, input: BannerConfigurationInput): Promise<BannerConfiguration> {
-        const channelIds = input.channelIds ?? [];
-        const allChannels = input.allChannels ?? false;
-        validateBannerConfiguration({
-            allChannels,
-            channelIds,
-            startsAt: input.startsAt,
-            endsAt: input.endsAt,
-            items: input.items ?? [],
-        });
-        const config = new BannerConfiguration({
-            name: input.name,
-            enabled: input.enabled ?? true,
-            allChannels,
-            priority: input.priority ?? 0,
-            startsAt: input.startsAt ?? null,
-            endsAt: input.endsAt ?? null,
-        });
-        config.channels = await this.loadChannels(ctx, channelIds);
-        config.items = await this.buildItems(ctx, input.items ?? []);
-        const saved = await this.connection.getRepository(ctx, BannerConfiguration).save(config);
-        this.eventBus.publish(new BannerConfigurationEvent(ctx, saved.id, 'created'));
-        return assertFound(this.findOne(ctx, saved.id));
-    }
-
-    /** Omitted fields are kept. When `items` or `channelIds` is given, it replaces the existing list. */
-    async update(
+    /** Admin read: the channel's configuration with computed status per item, or null if none saved. */
+    async findByChannel(
         ctx: RequestContext,
-        id: ID,
-        input: Partial<BannerConfigurationInput>,
-    ): Promise<BannerConfiguration> {
-        const existing = await this.connection.getEntityOrThrow(ctx, BannerConfiguration, id, {
-            relations: RELATIONS,
+        channelId: ID,
+        now = new Date(),
+    ): Promise<BannerConfigurationView | null> {
+        const config = await this.load(ctx, channelId);
+        return config ? this.toView(config, now) : null;
+    }
+
+    /** Replaces the channel's ordered item list (creating the configuration if needed). */
+    async save(ctx: RequestContext, input: SaveBannerConfigurationInput): Promise<BannerConfigurationView> {
+        validateBannerItems(input.items);
+        const channel = await this.connection.getRepository(ctx, Channel).findOne({
+            where: { id: input.channelId },
         });
-        const allChannels = input.allChannels ?? existing.allChannels;
-        const channelIds = input.channelIds ?? (allChannels ? [] : existing.channels.map(c => c.id));
-        const startsAt = input.startsAt !== undefined ? input.startsAt : existing.startsAt;
-        const endsAt = input.endsAt !== undefined ? input.endsAt : existing.endsAt;
-        validateBannerConfiguration({ allChannels, channelIds, startsAt, endsAt, items: input.items ?? [] });
+        if (!channel) throw new UserInputError(`Channel ${input.channelId} does not exist`);
+
+        const banners = await Promise.all(
+            input.items.map(async i => {
+                const banner = await this.connection.getRepository(ctx, Banner).findOne({
+                    where: { id: i.bannerId },
+                });
+                if (!banner) throw new UserInputError(`Banner ${i.bannerId} does not exist`);
+                return banner;
+            }),
+        );
 
         const repo = this.connection.getRepository(ctx, BannerConfiguration);
-        existing.name = input.name ?? existing.name;
-        existing.enabled = input.enabled ?? existing.enabled;
-        existing.priority = input.priority ?? existing.priority;
-        existing.allChannels = allChannels;
-        existing.startsAt = startsAt ?? null;
-        existing.endsAt = endsAt ?? null;
-        existing.channels = await this.loadChannels(ctx, channelIds);
-        if (input.items) {
-            await this.connection
-                .getRepository(ctx, BannerConfigurationItem)
-                .delete({ configuration: { id } });
-            existing.items = await this.buildItems(ctx, input.items);
-        }
-        await repo.save(existing);
-        this.eventBus.publish(new BannerConfigurationEvent(ctx, id, 'updated'));
-        return assertFound(this.findOne(ctx, id));
+        let config = await repo.findOne({ where: { channelId: input.channelId } });
+        const isNew = !config;
+        if (!config) config = await repo.save(new BannerConfiguration({ channel }));
+
+        const itemRepo = this.connection.getRepository(ctx, BannerConfigurationItem);
+        await itemRepo.delete({ configuration: { id: config.id } });
+        await itemRepo.save(
+            input.items.map(
+                (i, position) =>
+                    new BannerConfigurationItem({
+                        configuration: config!,
+                        banner: banners[position],
+                        position,
+                        startsAt: i.startsAt ?? null,
+                        endsAt: i.endsAt ?? null,
+                    }),
+            ),
+        );
+        this.eventBus.publish(
+            new BannerConfigurationEvent(ctx, config.id, input.channelId, isNew ? 'created' : 'updated'),
+        );
+        return (await this.findByChannel(ctx, input.channelId))!;
     }
 
-    async delete(ctx: RequestContext, id: ID): Promise<boolean> {
-        const result = await this.connection.getRepository(ctx, BannerConfiguration).delete(id);
-        const deleted = !!result.affected;
-        if (deleted) this.eventBus.publish(new BannerConfigurationEvent(ctx, id, 'deleted'));
-        return deleted;
-    }
-
-    /**
-     * Resolves the banner to show for `ctx.channelId` right now (UTC), or null.
-     */
+    /** The banner to show on `ctx.channelId` right now (UTC), or null when nothing applies. */
     async findActiveBanner(
         ctx: RequestContext,
         relations?: RelationPaths<Banner>,
         now = new Date(),
     ): Promise<Banner | null> {
-        const configs = await this.connection.getRepository(ctx, BannerConfiguration).find({
-            where: [
-                { enabled: true, allChannels: true },
-                { enabled: true, channels: { id: ctx.channelId } },
-            ],
-            relations: RELATIONS,
-        });
-        const item = resolveActiveItem(
-            configs.map(c => ({ ...c, channelIds: c.channels.map(ch => ch.id) })),
-            ctx.channelId,
-            now,
-        );
-        if (!item) return null;
+        const config = await this.load(ctx, ctx.channelId);
+        if (!config) return null;
+        const { active } = resolveItems(config.items, now);
+        if (!active) return null;
         const base = ['sections', 'sections.translations'] as RelationPaths<Banner>;
-        return this.bannerService.findOne(ctx, item.banner.id, relations ? relations.concat(base) : base);
+        return this.bannerService.findOne(ctx, active.banner.id, relations ? relations.concat(base) : base);
     }
 
-    private async loadChannels(ctx: RequestContext, ids: ID[]): Promise<Channel[]> {
-        if (!ids.length) return [];
-        const channels = await this.connection.getRepository(ctx, Channel).find({ where: { id: In(ids) } });
-        if (channels.length !== new Set(ids.map(String)).size) {
-            throw new UserInputError('One or more channelIds do not exist');
-        }
-        return channels;
+    private load(ctx: RequestContext, channelId: ID) {
+        return this.connection
+            .getRepository(ctx, BannerConfiguration)
+            .findOne({ where: { channelId }, relations: RELATIONS });
     }
 
-    private async buildItems(ctx: RequestContext, inputs: BannerConfigurationItemInput[]) {
-        return Promise.all(
-            inputs.map(async (i, index) => {
-                const banner = await this.connection.getEntityOrThrow(ctx, Banner, i.bannerId);
-                return new BannerConfigurationItem({
-                    banner,
-                    position: i.position ?? index,
-                    enabled: i.enabled ?? true,
-                    startsAt: i.startsAt ?? null,
-                    endsAt: i.endsAt ?? null,
-                });
-            }),
-        );
+    private toView(config: BannerConfiguration, now: Date): BannerConfigurationView {
+        const { active, statuses } = resolveItems(config.items, now);
+        const items = [...config.items]
+            .sort((a, b) => a.position - b.position || Number(a.id) - Number(b.id))
+            .map(i => Object.assign(i, { status: statuses.get(i.id)! }));
+        return Object.assign(config, { items, activeItemId: active?.id ?? null });
     }
-}
-
-function sortItems(config: BannerConfiguration): BannerConfiguration {
-    config.items = [...(config.items ?? [])].sort(
-        (a, b) => a.position - b.position || Number(a.id) - Number(b.id),
-    );
-    return config;
 }
