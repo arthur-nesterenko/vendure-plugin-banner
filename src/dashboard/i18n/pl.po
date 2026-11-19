@@ -13,18 +13,35 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Add banner"
+msgstr ""
+
+#: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Dodaj sekcję"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-list.tsx
+msgid "All channels"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "All channels (fallback)"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-list.tsx
+msgid "Banner configurations"
+msgstr ""
+
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
 msgstr "Baner został pomyślnie utworzony"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner updated successfully"
 msgstr "Baner został pomyślnie zaktualizowany"
 
+#: src/dashboard/components/banner-configuration-list.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Banners"
 msgstr "Banery"
@@ -37,9 +54,21 @@ msgstr "Wezwanie do działania"
 msgid "Change"
 msgstr "Zmień"
 
+#: src/dashboard/components/banner-configuration-list.tsx
+msgid "Channels"
+msgstr ""
+
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Kolekcja"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Configuration created"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Configuration updated"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -49,13 +78,18 @@ msgstr "Zdjęcie okładki"
 msgid "Cover image is required"
 msgstr "Zdjęcie okładki jest wymagane"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Create"
 msgstr "Utwórz"
 
 #: src/dashboard/components/banner-list.tsx
 msgid "Create Banner"
 msgstr "Utwórz baner"
+
+#: src/dashboard/components/banner-configuration-list.tsx
+msgid "Create configuration"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Delete"
@@ -65,6 +99,7 @@ msgstr "Usuń"
 msgid "Description"
 msgstr "Opis"
 
+#: src/dashboard/components/banner-configuration-list.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Disabled"
 msgstr "Wyłączony"
@@ -73,22 +108,41 @@ msgstr "Wyłączony"
 msgid "e.g. Shop Now"
 msgstr "np. Kup teraz"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-configuration-list.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
 msgstr "Włączony"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Ends at"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Ends at (optional)"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
 msgstr "Link zewnętrzny"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Failed to delete section"
 msgstr "Nie udało się usunąć sekcji"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Failed to save configuration"
+msgstr ""
+
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Failed to update banner"
 msgstr "Nie udało się zaktualizować banera"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Higher priority wins among configurations with the same scope."
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -102,21 +156,30 @@ msgstr "Link"
 msgid "Loading..."
 msgstr "Ładowanie..."
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Name"
 msgstr "Nazwa"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "New Banner"
 msgstr "Nowy baner"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "New configuration"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
 msgstr "Nie znaleziono wyników"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "Nie ma jeszcze sekcji. Kliknij \"Dodaj sekcję\", aby utworzyć."
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Priority"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
@@ -134,13 +197,17 @@ msgstr "Szukaj produktu..."
 msgid "Section Count"
 msgstr "Liczba sekcji"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Section deleted successfully"
 msgstr "Sekcja została pomyślnie usunięta"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Sections"
 msgstr "Sekcje"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Select banner"
+msgstr ""
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Select cover image"
@@ -150,11 +217,24 @@ msgstr "Wybierz zdjęcie okładki"
 msgid "Select Cover Image"
 msgstr "Wybierz zdjęcie okładki"
 
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Starts at"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Starts at (optional)"
+msgstr ""
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "The first enabled, in-schedule banner from the top of this list is shown."
+msgstr ""
+
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
 msgstr "Tytuł"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Unknown error"
 msgstr "Nieznany błąd"
 
@@ -162,7 +242,8 @@ msgstr "Nieznany błąd"
 msgid "Untitled Section"
 msgstr "Sekcja bez nazwy"
 
-#: src/dashboard/components/banner-detail.tsx
+#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Update"
 msgstr "Zaktualizuj"
 
