@@ -166,7 +166,7 @@ query {
 
 `banner(id)` and `bannerByName(name)` are unchanged. The Admin API adds `bannerConfigurations`, `bannerConfiguration`, `createBannerConfiguration`, `updateBannerConfiguration` and `deleteBannerConfiguration`, guarded by the existing `Banner` permissions. Mutations publish a `BannerConfigurationEvent`. Passing `items` or `channelIds` on update replaces the stored list.
 
-Upgrading needs a database migration (new tables `banner_configuration`, `banner_configuration_item` and the join table `banner_configuration_channels_channel`). The `banner` table is unchanged. See [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md) for why configurations are not `ChannelAware`.
+Upgrading needs a database migration (new tables `banner_configuration`, `banner_configuration_item` and the join table `banner_configuration_channels_channel`). The `banner` table is unchanged. Migration steps and SQL: [docs/migration-2.2.0.md](docs/migration-2.2.0.md). See [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md) for why configurations are not `ChannelAware`.
 
 ## Events
 
