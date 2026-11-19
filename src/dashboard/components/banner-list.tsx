@@ -5,6 +5,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import { graphql } from '@/gql';
 import { bannerFragment } from '../types/fragments';
+import { BannerChannelOrderPage } from './banner-channel-order-page';
+import { ORDER_TAB } from './banner-tabs';
 
 const getBannersDocument = graphql(
     `
@@ -37,8 +39,18 @@ export const bannerList: DashboardRouteDefinition = {
     loader: () => ({
         breadcrumb: 'Banners',
     }),
-    component: route => <BannerListPage route={route} />,
+    // Keep the list's own params (page, sort, filters) and normalise `tab`.
+    validateSearch: (search: Record<string, unknown>) => ({
+        ...search,
+        tab: search.tab === ORDER_TAB ? ORDER_TAB : undefined,
+    }),
+    component: route => <BannersRoute route={route} />,
 };
+
+function BannersRoute({ route }: { route: any }) {
+    const { tab } = route.useSearch();
+    return tab === ORDER_TAB ? <BannerChannelOrderPage /> : <BannerListPage route={route} />;
+}
 
 function BannerListPage({ route }: { route: any }) {
     const { t } = useLingui();

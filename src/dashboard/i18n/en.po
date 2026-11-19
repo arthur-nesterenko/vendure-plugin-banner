@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "A banner with start and end dates replaces the default only between those dates, then the default returns."
 msgstr "A banner with start and end dates replaces the default only between those dates, then the default returns."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Add banner"
 msgstr "Add banner"
 
@@ -29,15 +29,19 @@ msgstr "Add Section"
 msgid "Banner created successfully"
 msgstr "Banner created successfully"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner disabled"
 msgstr "Banner disabled"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner order saved"
 msgstr "Banner order saved"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Banner sections"
+msgstr "Banner sections"
+
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner to add"
 msgstr "Banner to add"
 
@@ -45,7 +49,9 @@ msgstr "Banner to add"
 msgid "Banner updated successfully"
 msgstr "Banner updated successfully"
 
+#: src/dashboard/components/banner-channel-order-page.tsx
 #: src/dashboard/components/banner-list.tsx
+#: src/dashboard/components/banner-tabs.tsx
 msgid "Banners"
 msgstr "Banners"
 
@@ -57,7 +63,12 @@ msgstr "Call to Action"
 msgid "Change"
 msgstr "Change"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-channel-order.tsx
+msgid "Channel"
+msgstr "Channel"
+
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Choose a banner"
 msgstr "Choose a banner"
 
@@ -65,7 +76,7 @@ msgstr "Choose a banner"
 msgid "Collection"
 msgstr "Collection"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Could not save the banner order"
 msgstr "Could not save the banner order"
 
@@ -97,11 +108,11 @@ msgstr "Description"
 msgid "Disabled"
 msgstr "Disabled"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Disabling a banner in the list below removes it from the rotation. A channel without a list shows no banner."
 msgstr "Disabling a banner in the list below removes it from the rotation. A channel without a list shows no banner."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Drag to reorder. Press space, then use the arrow keys."
 msgstr "Drag to reorder. Press space, then use the arrow keys."
 
@@ -114,11 +125,11 @@ msgstr "e.g. Shop Now"
 msgid "Enabled"
 msgstr "Enabled"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Ends"
 msgstr "Ends"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Expired"
 msgstr "Expired"
 
@@ -134,7 +145,7 @@ msgstr "Failed to delete section"
 msgid "Failed to update banner"
 msgstr "Failed to update banner"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Homepage banner order"
 msgstr "Homepage banner order"
 
@@ -146,11 +157,11 @@ msgstr "Landscape images work best as banner backgrounds."
 msgid "Link"
 msgstr "Link"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Live now"
 msgstr "Live now"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Live now (scheduled)"
 msgstr "Live now (scheduled)"
 
@@ -166,7 +177,7 @@ msgstr "Name"
 msgid "New Banner"
 msgstr "New Banner"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "No banners yet. Add one below. Until then this channel shows no banner."
 msgstr "No banners yet. Add one below. Until then this channel shows no banner."
 
@@ -178,23 +189,27 @@ msgstr "No results found"
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "No sections yet. Click \"Add Section\" to create one."
 
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Order by channel"
+msgstr "Order by channel"
+
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Product"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Queued"
 msgstr "Queued"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Remove from list"
 msgstr "Remove from list"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Save order"
 msgstr "Save order"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Save to see which banner will be live."
 msgstr "Save to see which banner will be live."
 
@@ -226,15 +241,15 @@ msgstr "Select cover image"
 msgid "Select Cover Image"
 msgstr "Select Cover Image"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Starts"
 msgstr "Starts"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "The first banner in the list is the default one."
 msgstr "The first banner in the list is the default one."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "The higher a banner sits in the list, the sooner it is shown."
 msgstr "The higher a banner sits in the list, the sooner it is shown."
 
@@ -242,7 +257,7 @@ msgstr "The higher a banner sits in the list, the sooner it is shown."
 msgid "Title"
 msgstr "Title"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "To make a banner permanent, drag it to the first place."
 msgstr "To make a banner permanent, drag it to the first place."
 
@@ -254,7 +269,7 @@ msgstr "Unknown error"
 msgid "Untitled Section"
 msgstr "Untitled Section"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Upcoming"
 msgstr "Upcoming"
 

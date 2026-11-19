@@ -107,18 +107,16 @@ function findProblems(rows: Row[], name: (id: string) => string): string[] {
     return problems;
 }
 
-export function BannerConfigurationBlock() {
+export function BannerChannelOrder() {
+    const { t } = useLingui();
     const { channels, activeChannel } = useChannel();
     const [selected, setSelected] = useState<string | undefined>(undefined);
-    const channelId = selected ?? activeChannel?.id ?? channels[0]?.id;
+    const current = channels.find(c => c.id === selected) ?? activeChannel ?? channels[0];
 
     return (
-        <section
-            aria-labelledby="banner-configuration-title"
-            className="space-y-4 rounded-lg border bg-card p-4"
-        >
+        <section aria-labelledby="banner-order-title" className="space-y-4">
             <div>
-                <h2 id="banner-configuration-title" className="text-lg font-semibold">
+                <h2 id="banner-order-title" className="text-lg font-semibold">
                     <Trans>Homepage banner order</Trans>
                 </h2>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
@@ -145,24 +143,30 @@ export function BannerConfigurationBlock() {
                     </li>
                 </ul>
             </div>
-            {channels.length > 1 && (
-                <div role="tablist" className="flex flex-wrap gap-2">
+            {channels.length > 1 ? (
+                <div role="tablist" aria-label={t`Channel`} className="flex flex-wrap gap-2">
                     {channels.map(channel => (
                         <Button
                             key={channel.id}
                             role="tab"
                             type="button"
                             size="sm"
-                            aria-selected={channel.id === channelId}
-                            variant={channel.id === channelId ? 'default' : 'outline'}
+                            aria-selected={channel.id === current?.id}
+                            variant={channel.id === current?.id ? 'default' : 'outline'}
                             onClick={() => setSelected(channel.id)}
                         >
                             {channel.code}
                         </Button>
                     ))}
                 </div>
+            ) : (
+                current && (
+                    <p className="text-sm">
+                        <Trans>Channel</Trans>: <strong>{current.code}</strong>
+                    </p>
+                )
             )}
-            {channelId && <ChannelConfiguration key={channelId} channelId={channelId} />}
+            {current && <ChannelConfiguration key={current.id} channelId={current.id} />}
         </section>
     );
 }

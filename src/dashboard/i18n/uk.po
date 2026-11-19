@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "A banner with start and end dates replaces the default only between those dates, then the default returns."
 msgstr "Банер із датами початку й завершення замінює основний лише в ці дати, після чого основний повертається."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Add banner"
 msgstr "Додати банер"
 
@@ -29,15 +29,19 @@ msgstr "Додати секцію"
 msgid "Banner created successfully"
 msgstr "Банер успішно створено"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner disabled"
 msgstr "Банер вимкнено"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner order saved"
 msgstr "Порядок банерів збережено"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Banner sections"
+msgstr "Розділи банерів"
+
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Banner to add"
 msgstr "Банер для додавання"
 
@@ -45,7 +49,9 @@ msgstr "Банер для додавання"
 msgid "Banner updated successfully"
 msgstr "Банер успішно оновлено"
 
+#: src/dashboard/components/banner-channel-order-page.tsx
 #: src/dashboard/components/banner-list.tsx
+#: src/dashboard/components/banner-tabs.tsx
 msgid "Banners"
 msgstr "Банери"
 
@@ -57,7 +63,12 @@ msgstr "Виклик до дії"
 msgid "Change"
 msgstr "Змінити"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-channel-order.tsx
+msgid "Channel"
+msgstr "Канал"
+
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Choose a banner"
 msgstr "Оберіть банер"
 
@@ -65,7 +76,7 @@ msgstr "Оберіть банер"
 msgid "Collection"
 msgstr "Колекція"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Could not save the banner order"
 msgstr "Не вдалося зберегти порядок банерів"
 
@@ -97,11 +108,11 @@ msgstr "Опис"
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Disabling a banner in the list below removes it from the rotation. A channel without a list shows no banner."
 msgstr "Вимкнення банера в списку нижче прибирає його з ротації. Канал без списку не показує жодного банера."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Drag to reorder. Press space, then use the arrow keys."
 msgstr "Перетягніть, щоб змінити порядок. Натисніть пробіл, потім стрілки."
 
@@ -114,11 +125,11 @@ msgstr "напр. Купити зараз"
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Ends"
 msgstr "Закінчується"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Expired"
 msgstr "Завершено"
 
@@ -134,7 +145,7 @@ msgstr "Не вдалося видалити секцію"
 msgid "Failed to update banner"
 msgstr "Не вдалося оновити банер"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Homepage banner order"
 msgstr "Порядок банерів на головній"
 
@@ -146,11 +157,11 @@ msgstr "Пейзажні зображення найкраще підходят�
 msgid "Link"
 msgstr "Посилання"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Live now"
 msgstr "Показується зараз"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Live now (scheduled)"
 msgstr "Показується зараз (за розкладом)"
 
@@ -166,7 +177,7 @@ msgstr "Назва"
 msgid "New Banner"
 msgstr "Новий банер"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "No banners yet. Add one below. Until then this channel shows no banner."
 msgstr "Банерів ще немає. Додайте перший нижче. Доти цей канал не показує жодного банера."
 
@@ -178,23 +189,27 @@ msgstr "Результатів не знайдено"
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "Секцій ще немає. Натисніть \"Додати секцію\", щоб створити."
 
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Order by channel"
+msgstr "Порядок за каналами"
+
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Продукт"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Queued"
 msgstr "У черзі"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Remove from list"
 msgstr "Прибрати зі списку"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Save order"
 msgstr "Зберегти порядок"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Save to see which banner will be live."
 msgstr "Збережіть, щоб побачити, який банер буде показано."
 
@@ -226,15 +241,15 @@ msgstr "Виберіть обкладинку"
 msgid "Select Cover Image"
 msgstr "Вибрати обкладинку"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Starts"
 msgstr "Починається"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "The first banner in the list is the default one."
 msgstr "Перший банер у списку є основним."
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "The higher a banner sits in the list, the sooner it is shown."
 msgstr "Що вище банер у списку, то раніше його буде показано."
 
@@ -242,7 +257,7 @@ msgstr "Що вище банер у списку, то раніше його б�
 msgid "Title"
 msgstr "Заголовок"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "To make a banner permanent, drag it to the first place."
 msgstr "Щоб зробити банер постійним, перетягніть його на перше місце."
 
@@ -254,7 +269,7 @@ msgstr "Невідома помилка"
 msgid "Untitled Section"
 msgstr "Секція без назви"
 
-#: src/dashboard/components/banner-configuration-block.tsx
+#: src/dashboard/components/banner-channel-order.tsx
 msgid "Upcoming"
 msgstr "Незабаром"
 
