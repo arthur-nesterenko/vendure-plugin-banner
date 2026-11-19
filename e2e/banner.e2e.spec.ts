@@ -18,8 +18,7 @@ import {
     DELETE_BANNER,
     DELETE_BANNER_SECTION,
     GET_ASSET_LIST,
-    CREATE_BANNER_CONFIGURATION,
-    UPDATE_BANNER_CONFIGURATION,
+    SAVE_BANNER_CONFIGURATION,
 } from './graphql/admin-queries';
 import { GET_ACTIVE_BANNER, GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
 import { CreateBannerInput, BannerSectionInput } from '../src/generated-admin-types';
@@ -634,55 +633,62 @@ describe('Banner Shop API', () => {
     });
 });
 
-describe('Banner configurations', () => {
-    const create = async (input: Record<string, any>) =>
-        (await adminClient.query(CREATE_BANNER_CONFIGURATION, { input })).createBannerConfiguration;
+describe('Banner configuration (per channel)', () => {
+    const save = async (items: Array<Record<string, any>>) =>
+        (await adminClient.query(SAVE_BANNER_CONFIGURATION, { input: { channelId: 'T_1', items } }))
+            .saveBannerConfiguration;
     const active = async () => (await shopClient.query(GET_ACTIVE_BANNER)).activeBanner;
+    const hours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
 
-    it('resolves the active banner by specificity, order and request-time schedule', async () => {
-        const fallback = await createBanner({ name: 'cfg_fallback' });
-        const first = await createBanner({ name: 'cfg_first' });
-        const second = await createBanner({ name: 'cfg_second' });
-
-        // Nothing configured for this test yet, so (ignoring other tests' data) start with the global fallback.
-        const global = await create({
-            name: 'global',
-            allChannels: true,
-            priority: 0,
-            items: [{ bannerId: fallback.id }],
-        });
-        expect((await active()).name).toBe('cfg_fallback');
-
-        // Channel-specific config wins; its first item is scheduled in the future, so the second is returned.
-        const specific = await create({
-            name: 'default channel',
-            channelIds: ['T_1'],
-            items: [
-                { bannerId: first.id, position: 0, startsAt: new Date(Date.now() + 3600_000).toISOString() },
-                { bannerId: second.id, position: 1 },
-            ],
-        });
-        expect(specific.channels).toHaveLength(1);
-        expect((await active()).name).toBe('cfg_second');
-
-        // Disabling the specific config falls back to the global one again.
-        await adminClient.query(UPDATE_BANNER_CONFIGURATION, { input: { id: specific.id, enabled: false } });
-        expect((await active()).name).toBe('cfg_fallback');
-
-        await adminClient.query(UPDATE_BANNER_CONFIGURATION, { input: { id: global.id, enabled: false } });
+    it('returns null when the channel has no configuration', async () => {
         expect(await active()).toBeNull();
     });
 
-    it('rejects ambiguous channels and invalid date ranges', async () => {
-        await expect(create({ name: 'bad', allChannels: true, channelIds: ['T_1'] })).rejects.toThrow();
-        await expect(create({ name: 'bad' })).rejects.toThrow();
+    it('applies a scheduled override only inside its window, and the admin status agrees with the shop', async () => {
+        const general = await createBanner({ name: 'cfg_general' });
+        const promo = await createBanner({ name: 'cfg_promo' });
+
+        const before = await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(1), endsAt: hours(2) },
+        ]);
+        expect((await active()).name).toBe('cfg_general');
+        expect(before.items.map((i: any) => i.status)).toEqual(['ACTIVE', 'UPCOMING']);
+
+        const during = await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(-1), endsAt: hours(1) },
+        ]);
+        expect((await active()).name).toBe('cfg_promo');
+        expect(during.activeItemId).toBe(during.items[1].id);
+        expect(during.items.map((i: any) => i.status)).toEqual([
+            'QUEUED_FALLBACK',
+            'SCHEDULED_OVERRIDE_ACTIVE',
+        ]);
+
+        await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(-2), endsAt: hours(-1) },
+        ]);
+        expect((await active()).name).toBe('cfg_general');
+
+        // permanent promotion by reordering
+        await save([{ bannerId: promo.id }, { bannerId: general.id }]);
+        expect((await active()).name).toBe('cfg_promo');
+    });
+
+    it('rejects overlapping schedules, duplicates and unknown banners without changing the saved list', async () => {
+        const a = await createBanner({ name: 'cfg_a' });
+        const b = await createBanner({ name: 'cfg_b' });
+        const w = { startsAt: hours(1), endsAt: hours(3) };
         await expect(
-            create({
-                name: 'bad',
-                allChannels: true,
-                startsAt: '2026-02-01T00:00:00Z',
-                endsAt: '2026-01-01T00:00:00Z',
-            }),
-        ).rejects.toThrow();
+            save([
+                { bannerId: a.id, ...w },
+                { bannerId: b.id, startsAt: hours(2), endsAt: hours(4) },
+            ]),
+        ).rejects.toThrow(/overlapping/);
+        await expect(save([{ bannerId: a.id }, { bannerId: a.id }])).rejects.toThrow(/twice/);
+        await expect(save([{ bannerId: '999999' }])).rejects.toThrow();
+        expect((await active()).name).toBe('cfg_promo'); // unchanged from the previous test
     });
 });
