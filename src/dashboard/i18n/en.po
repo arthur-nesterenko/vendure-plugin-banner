@@ -13,7 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "A banner with start and end dates replaces the default only between those dates, then the default returns."
+msgstr "A banner with start and end dates replaces the default only between those dates, then the default returns."
+
+#: src/dashboard/components/banner-configuration-block.tsx
 msgid "Add banner"
 msgstr "Add banner"
 
@@ -21,31 +25,26 @@ msgstr "Add banner"
 msgid "Add Section"
 msgstr "Add Section"
 
-#: src/dashboard/components/banner-configuration-list.tsx
-msgid "All channels"
-msgstr "All channels"
-
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "All channels (fallback)"
-msgstr "All channels (fallback)"
-
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Banner"
-msgstr "Banner"
-
-#: src/dashboard/components/banner-configuration-list.tsx
-msgid "Banner configurations"
-msgstr "Banner configurations"
-
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
 msgstr "Banner created successfully"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Banner disabled"
+msgstr "Banner disabled"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Banner order saved"
+msgstr "Banner order saved"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Banner to add"
+msgstr "Banner to add"
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner updated successfully"
 msgstr "Banner updated successfully"
 
-#: src/dashboard/components/banner-configuration-list.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Banners"
 msgstr "Banners"
@@ -58,21 +57,17 @@ msgstr "Call to Action"
 msgid "Change"
 msgstr "Change"
 
-#: src/dashboard/components/banner-configuration-list.tsx
-msgid "Channels"
-msgstr "Channels"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Choose a banner"
+msgstr "Choose a banner"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Collection"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Configuration created"
-msgstr "Configuration created"
-
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Configuration updated"
-msgstr "Configuration updated"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Could not save the banner order"
+msgstr "Could not save the banner order"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -82,7 +77,6 @@ msgstr "Cover Image"
 msgid "Cover image is required"
 msgstr "Cover image is required"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Create"
 msgstr "Create"
@@ -90,10 +84,6 @@ msgstr "Create"
 #: src/dashboard/components/banner-list.tsx
 msgid "Create Banner"
 msgstr "Create Banner"
-
-#: src/dashboard/components/banner-configuration-list.tsx
-msgid "Create configuration"
-msgstr "Create configuration"
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Delete"
@@ -103,30 +93,34 @@ msgstr "Delete"
 msgid "Description"
 msgstr "Description"
 
-#: src/dashboard/components/banner-configuration-list.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Disabled"
 msgstr "Disabled"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Disabling a banner in the list below removes it from the rotation. A channel without a list shows no banner."
+msgstr "Disabling a banner in the list below removes it from the rotation. A channel without a list shows no banner."
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Drag to reorder. Press space, then use the arrow keys."
+msgstr "Drag to reorder. Press space, then use the arrow keys."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "e.g. Shop Now"
 msgstr "e.g. Shop Now"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-#: src/dashboard/components/banner-configuration-detail.tsx
-#: src/dashboard/components/banner-configuration-list.tsx
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
 msgstr "Enabled"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Ends at"
-msgstr "Ends at"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Ends"
+msgstr "Ends"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Ends at (optional)"
-msgstr "Ends at (optional)"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Expired"
+msgstr "Expired"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -136,17 +130,13 @@ msgstr "External Link"
 msgid "Failed to delete section"
 msgstr "Failed to delete section"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Failed to save configuration"
-msgstr "Failed to save configuration"
-
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Failed to update banner"
 msgstr "Failed to update banner"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Higher priority wins among configurations with the same scope."
-msgstr "Higher priority wins among configurations with the same scope."
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Homepage banner order"
+msgstr "Homepage banner order"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -156,19 +146,18 @@ msgstr "Landscape images work best as banner backgrounds."
 msgid "Link"
 msgstr "Link"
 
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Live now"
+msgstr "Live now"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Live now (scheduled)"
+msgstr "Live now (scheduled)"
+
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "Loading..."
 msgstr "Loading..."
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Move down"
-msgstr "Move down"
-
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Move up"
-msgstr "Move up"
-
-#: src/dashboard/components/banner-configuration-detail.tsx
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Name"
 msgstr "Name"
@@ -177,9 +166,9 @@ msgstr "Name"
 msgid "New Banner"
 msgstr "New Banner"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "New configuration"
-msgstr "New configuration"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "No banners yet. Add one below. Until then this channel shows no banner."
+msgstr "No banners yet. Add one below. Until then this channel shows no banner."
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
@@ -189,17 +178,25 @@ msgstr "No results found"
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "No sections yet. Click \"Add Section\" to create one."
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Priority"
-msgstr "Priority"
-
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Product"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Remove banner"
-msgstr "Remove banner"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Queued"
+msgstr "Queued"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Remove from list"
+msgstr "Remove from list"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Save order"
+msgstr "Save order"
+
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Save to see which banner will be live."
+msgstr "Save to see which banner will be live."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Search for a collection..."
@@ -221,10 +218,6 @@ msgstr "Section deleted successfully"
 msgid "Sections"
 msgstr "Sections"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Select banner"
-msgstr "Select banner"
-
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Select cover image"
 msgstr "Select cover image"
@@ -233,23 +226,26 @@ msgstr "Select cover image"
 msgid "Select Cover Image"
 msgstr "Select Cover Image"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Starts at"
-msgstr "Starts at"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Starts"
+msgstr "Starts"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "Starts at (optional)"
-msgstr "Starts at (optional)"
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "The first banner in the list is the default one."
+msgstr "The first banner in the list is the default one."
 
-#: src/dashboard/components/banner-configuration-detail.tsx
-msgid "The first enabled, in-schedule banner from the top of this list is shown."
-msgstr "The first enabled, in-schedule banner from the top of this list is shown."
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "The higher a banner sits in the list, the sooner it is shown."
+msgstr "The higher a banner sits in the list, the sooner it is shown."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
 msgstr "Title"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "To make a banner permanent, drag it to the first place."
+msgstr "To make a banner permanent, drag it to the first place."
+
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Unknown error"
 msgstr "Unknown error"
@@ -258,7 +254,10 @@ msgstr "Unknown error"
 msgid "Untitled Section"
 msgstr "Untitled Section"
 
-#: src/dashboard/components/banner-configuration-detail.tsx
+#: src/dashboard/components/banner-configuration-block.tsx
+msgid "Upcoming"
+msgstr "Upcoming"
+
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Update"
 msgstr "Update"
