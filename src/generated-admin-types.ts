@@ -200,8 +200,14 @@ export type ApiKeyFilterParameter = {
   _or?: InputMaybe<Array<ApiKeyFilterParameter>>;
   createdAt?: InputMaybe<DateOperators>;
   id?: InputMaybe<IdOperators>;
+  /** Helps you identify unused keys */
   lastUsedAt?: InputMaybe<DateOperators>;
+  /**
+   * ID by which we can look up the API-Key.
+   * Also helps you identify keys without leaking the underlying secret API-Key.
+   */
   lookupId?: InputMaybe<StringOperators>;
+  /** A descriptive name so you can remind yourself where the API-Key gets used */
   name?: InputMaybe<StringOperators>;
   updatedAt?: InputMaybe<DateOperators>;
 };
@@ -228,8 +234,14 @@ export type ApiKeyListOptions = {
 export type ApiKeySortParameter = {
   createdAt?: InputMaybe<SortOrder>;
   id?: InputMaybe<SortOrder>;
+  /** Helps you identify unused keys */
   lastUsedAt?: InputMaybe<SortOrder>;
+  /**
+   * ID by which we can look up the API-Key.
+   * Also helps you identify keys without leaking the underlying secret API-Key.
+   */
   lookupId?: InputMaybe<SortOrder>;
+  /** A descriptive name so you can remind yourself where the API-Key gets used */
   name?: InputMaybe<SortOrder>;
   updatedAt?: InputMaybe<SortOrder>;
 };
@@ -413,6 +425,82 @@ export type Banner = Node & {
   name: Scalars['String']['output'];
   sections?: Maybe<Array<BannerSection>>;
   updatedAt: Scalars['DateTime']['output'];
+};
+
+export type BannerConfiguration = Node & {
+  __typename?: 'BannerConfiguration';
+  allChannels: Scalars['Boolean']['output'];
+  channels: Array<Channel>;
+  createdAt: Scalars['DateTime']['output'];
+  enabled: Scalars['Boolean']['output'];
+  endsAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['ID']['output'];
+  items: Array<BannerConfigurationItem>;
+  name: Scalars['String']['output'];
+  priority: Scalars['Int']['output'];
+  startsAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type BannerConfigurationFilterParameter = {
+  _and?: InputMaybe<Array<BannerConfigurationFilterParameter>>;
+  _or?: InputMaybe<Array<BannerConfigurationFilterParameter>>;
+  allChannels?: InputMaybe<BooleanOperators>;
+  createdAt?: InputMaybe<DateOperators>;
+  enabled?: InputMaybe<BooleanOperators>;
+  endsAt?: InputMaybe<DateOperators>;
+  id?: InputMaybe<IdOperators>;
+  name?: InputMaybe<StringOperators>;
+  priority?: InputMaybe<NumberOperators>;
+  startsAt?: InputMaybe<DateOperators>;
+  updatedAt?: InputMaybe<DateOperators>;
+};
+
+export type BannerConfigurationItem = {
+  __typename?: 'BannerConfigurationItem';
+  banner: Banner;
+  enabled: Scalars['Boolean']['output'];
+  endsAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['ID']['output'];
+  position: Scalars['Int']['output'];
+  startsAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type BannerConfigurationItemInput = {
+  bannerId: Scalars['ID']['input'];
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
+  position?: InputMaybe<Scalars['Int']['input']>;
+  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type BannerConfigurationList = PaginatedList & {
+  __typename?: 'BannerConfigurationList';
+  items: Array<BannerConfiguration>;
+  totalItems: Scalars['Int']['output'];
+};
+
+export type BannerConfigurationListOptions = {
+  /** Allows the results to be filtered */
+  filter?: InputMaybe<BannerConfigurationFilterParameter>;
+  /** Specifies whether multiple top-level "filter" fields should be combined with a logical AND or OR operation. Defaults to AND. */
+  filterOperator?: InputMaybe<LogicalOperator>;
+  /** Skips the first n results, for use in pagination */
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  /** Specifies which properties to sort the results by */
+  sort?: InputMaybe<BannerConfigurationSortParameter>;
+  /** Takes n results, for use in pagination */
+  take?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type BannerConfigurationSortParameter = {
+  createdAt?: InputMaybe<SortOrder>;
+  endsAt?: InputMaybe<SortOrder>;
+  id?: InputMaybe<SortOrder>;
+  name?: InputMaybe<SortOrder>;
+  priority?: InputMaybe<SortOrder>;
+  startsAt?: InputMaybe<SortOrder>;
+  updatedAt?: InputMaybe<SortOrder>;
 };
 
 export type BannerFilterParameter = {
@@ -619,9 +707,11 @@ export type ChannelFilterParameter = {
   defaultCurrencyCode?: InputMaybe<StringOperators>;
   defaultLanguageCode?: InputMaybe<StringOperators>;
   id?: InputMaybe<IdOperators>;
+  /** Not yet used - will be implemented in a future release. */
   outOfStockThreshold?: InputMaybe<NumberOperators>;
   pricesIncludeTax?: InputMaybe<BooleanOperators>;
   token?: InputMaybe<StringOperators>;
+  /** Not yet used - will be implemented in a future release. */
   trackInventory?: InputMaybe<BooleanOperators>;
   updatedAt?: InputMaybe<DateOperators>;
 };
@@ -649,6 +739,7 @@ export type ChannelSortParameter = {
   code?: InputMaybe<SortOrder>;
   createdAt?: InputMaybe<SortOrder>;
   id?: InputMaybe<SortOrder>;
+  /** Not yet used - will be implemented in a future release. */
   outOfStockThreshold?: InputMaybe<SortOrder>;
   token?: InputMaybe<SortOrder>;
   updatedAt?: InputMaybe<SortOrder>;
@@ -979,6 +1070,17 @@ export type CreateAssetInput = {
 };
 
 export type CreateAssetResult = Asset | MimeTypeError;
+
+export type CreateBannerConfigurationInput = {
+  allChannels?: InputMaybe<Scalars['Boolean']['input']>;
+  channelIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
+  items?: InputMaybe<Array<BannerConfigurationItemInput>>;
+  name: Scalars['String']['input'];
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
 
 export type CreateBannerInput = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3016,6 +3118,7 @@ export type Mutation = {
   /** Create a new Asset */
   createAssets: Array<CreateAssetResult>;
   createBanner: Banner;
+  createBannerConfiguration: BannerConfiguration;
   /** Create a new Channel */
   createChannel: CreateChannelResult;
   /** Create a new Collection */
@@ -3075,6 +3178,7 @@ export type Mutation = {
   /** Delete multiple Assets */
   deleteAssets: DeletionResponse;
   deleteBanner: Scalars['Boolean']['output'];
+  deleteBannerConfiguration: Scalars['Boolean']['output'];
   deleteBannerSection: Scalars['Boolean']['output'];
   /** Delete a Channel */
   deleteChannel: DeletionResponse;
@@ -3259,6 +3363,7 @@ export type Mutation = {
   /** Update an existing Asset */
   updateAsset: Asset;
   updateBanner: Banner;
+  updateBannerConfiguration: BannerConfiguration;
   /** Update an existing Channel */
   updateChannel: UpdateChannelResult;
   /** Update an existing Collection */
@@ -3469,6 +3574,11 @@ export type MutationCreateBannerArgs = {
 };
 
 
+export type MutationCreateBannerConfigurationArgs = {
+  input: CreateBannerConfigurationInput;
+};
+
+
 export type MutationCreateChannelArgs = {
   input: CreateChannelInput;
 };
@@ -3618,6 +3728,11 @@ export type MutationDeleteAssetsArgs = {
 
 export type MutationDeleteBannerArgs = {
   input: DeleteBannerInput;
+};
+
+
+export type MutationDeleteBannerConfigurationArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -4096,6 +4211,11 @@ export type MutationUpdateBannerArgs = {
 };
 
 
+export type MutationUpdateBannerConfigurationArgs = {
+  input: UpdateBannerConfigurationInput;
+};
+
+
 export type MutationUpdateChannelArgs = {
   input: UpdateChannelInput;
 };
@@ -4402,21 +4522,36 @@ export type OrderAddress = {
 export type OrderFilterParameter = {
   _and?: InputMaybe<Array<OrderFilterParameter>>;
   _or?: InputMaybe<Array<OrderFilterParameter>>;
+  /** An order is active as long as the payment process has not been completed */
   active?: InputMaybe<BooleanOperators>;
   aggregateOrderId?: InputMaybe<IdOperators>;
+  /** A unique code for the Order */
   code?: InputMaybe<StringOperators>;
   createdAt?: InputMaybe<DateOperators>;
   currencyCode?: InputMaybe<StringOperators>;
   customerLastName?: InputMaybe<StringOperators>;
   id?: InputMaybe<IdOperators>;
+  /**
+   * The date & time that the Order was placed, i.e. the Customer
+   * completed the checkout and the Order is no longer "active"
+   */
   orderPlacedAt?: InputMaybe<DateOperators>;
   shipping?: InputMaybe<NumberOperators>;
   shippingWithTax?: InputMaybe<NumberOperators>;
   state?: InputMaybe<StringOperators>;
+  /**
+   * The subTotal is the total of all OrderLines in the Order. This figure also includes any Order-level
+   * discounts which have been prorated (proportionally distributed) amongst the items of each OrderLine.
+   * To get a total of all OrderLines which does not account for prorated discounts, use the
+   * sum of `OrderLine.discountedLinePrice` values.
+   */
   subTotal?: InputMaybe<NumberOperators>;
+  /** Same as subTotal, but inclusive of tax */
   subTotalWithTax?: InputMaybe<NumberOperators>;
+  /** Equal to subTotal plus shipping */
   total?: InputMaybe<NumberOperators>;
   totalQuantity?: InputMaybe<NumberOperators>;
+  /** The final payable amount. Equal to subTotalWithTax plus shippingWithTax */
   totalWithTax?: InputMaybe<NumberOperators>;
   transactionId?: InputMaybe<StringOperators>;
   type?: InputMaybe<StringOperators>;
@@ -4572,18 +4707,32 @@ export type OrderProcessState = {
 
 export type OrderSortParameter = {
   aggregateOrderId?: InputMaybe<SortOrder>;
+  /** A unique code for the Order */
   code?: InputMaybe<SortOrder>;
   createdAt?: InputMaybe<SortOrder>;
   customerLastName?: InputMaybe<SortOrder>;
   id?: InputMaybe<SortOrder>;
+  /**
+   * The date & time that the Order was placed, i.e. the Customer
+   * completed the checkout and the Order is no longer "active"
+   */
   orderPlacedAt?: InputMaybe<SortOrder>;
   shipping?: InputMaybe<SortOrder>;
   shippingWithTax?: InputMaybe<SortOrder>;
   state?: InputMaybe<SortOrder>;
+  /**
+   * The subTotal is the total of all OrderLines in the Order. This figure also includes any Order-level
+   * discounts which have been prorated (proportionally distributed) amongst the items of each OrderLine.
+   * To get a total of all OrderLines which does not account for prorated discounts, use the
+   * sum of `OrderLine.discountedLinePrice` values.
+   */
   subTotal?: InputMaybe<SortOrder>;
+  /** Same as subTotal, but inclusive of tax */
   subTotalWithTax?: InputMaybe<SortOrder>;
+  /** Equal to subTotal plus shipping */
   total?: InputMaybe<SortOrder>;
   totalQuantity?: InputMaybe<SortOrder>;
+  /** The final payable amount. Equal to subTotalWithTax plus shippingWithTax */
   totalWithTax?: InputMaybe<SortOrder>;
   transactionId?: InputMaybe<SortOrder>;
   updatedAt?: InputMaybe<SortOrder>;
@@ -5124,6 +5273,7 @@ export type ProductOptionGroupFilterParameter = {
   id?: InputMaybe<IdOperators>;
   languageCode?: InputMaybe<StringOperators>;
   name?: InputMaybe<StringOperators>;
+  /** The number of products that use this option group */
   productCount?: InputMaybe<NumberOperators>;
   updatedAt?: InputMaybe<DateOperators>;
 };
@@ -5161,6 +5311,7 @@ export type ProductOptionGroupSortParameter = {
   createdAt?: InputMaybe<SortOrder>;
   id?: InputMaybe<SortOrder>;
   name?: InputMaybe<SortOrder>;
+  /** The number of products that use this option group */
   productCount?: InputMaybe<SortOrder>;
   updatedAt?: InputMaybe<SortOrder>;
 };
@@ -5554,6 +5705,8 @@ export type Query = {
   /** Get a list of Assets */
   assets: AssetList;
   banner?: Maybe<Banner>;
+  bannerConfiguration?: Maybe<BannerConfiguration>;
+  bannerConfigurations: BannerConfigurationList;
   banners: BannerList;
   channel?: Maybe<Channel>;
   channels: ChannelList;
@@ -5675,6 +5828,16 @@ export type QueryAssetsArgs = {
 
 export type QueryBannerArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryBannerConfigurationArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryBannerConfigurationsArgs = {
+  options?: InputMaybe<BannerConfigurationListOptions>;
 };
 
 
@@ -7054,6 +7217,18 @@ export type UpdateAssetInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   translations?: InputMaybe<Array<AssetTranslationInput>>;
+};
+
+export type UpdateBannerConfigurationInput = {
+  allChannels?: InputMaybe<Scalars['Boolean']['input']>;
+  channelIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
+  id: Scalars['ID']['input'];
+  items?: InputMaybe<Array<BannerConfigurationItemInput>>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type UpdateBannerInput = {

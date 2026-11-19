@@ -84,7 +84,70 @@ export const adminApiExtensions = gql`
         id: ID!
     }
 
+    type BannerConfigurationItem {
+        id: ID!
+        banner: Banner!
+        position: Int!
+        enabled: Boolean!
+        startsAt: DateTime
+        endsAt: DateTime
+    }
+
+    type BannerConfiguration implements Node {
+        id: ID!
+        createdAt: DateTime!
+        updatedAt: DateTime!
+        name: String!
+        enabled: Boolean!
+        allChannels: Boolean!
+        priority: Int!
+        startsAt: DateTime
+        endsAt: DateTime
+        channels: [Channel!]!
+        items: [BannerConfigurationItem!]!
+    }
+
+    type BannerConfigurationList implements PaginatedList {
+        items: [BannerConfiguration!]!
+        totalItems: Int!
+    }
+
+    input BannerConfigurationListOptions
+
+    input BannerConfigurationItemInput {
+        bannerId: ID!
+        position: Int
+        enabled: Boolean
+        startsAt: DateTime
+        endsAt: DateTime
+    }
+
+    input CreateBannerConfigurationInput {
+        name: String!
+        enabled: Boolean
+        allChannels: Boolean
+        channelIds: [ID!]
+        priority: Int
+        startsAt: DateTime
+        endsAt: DateTime
+        items: [BannerConfigurationItemInput!]
+    }
+
+    input UpdateBannerConfigurationInput {
+        id: ID!
+        name: String
+        enabled: Boolean
+        allChannels: Boolean
+        channelIds: [ID!]
+        priority: Int
+        startsAt: DateTime
+        endsAt: DateTime
+        items: [BannerConfigurationItemInput!]
+    }
+
     extend type Query {
+        bannerConfigurations(options: BannerConfigurationListOptions): BannerConfigurationList!
+        bannerConfiguration(id: ID!): BannerConfiguration
         banners(options: BannerListOptions): BannerList!
         banner(id: ID!): Banner
     }
@@ -94,6 +157,9 @@ export const adminApiExtensions = gql`
         createBanner(input: CreateBannerInput!): Banner!
         deleteBanner(input: DeleteBannerInput!): Boolean!
         deleteBannerSection(input: DeleteBannerSectionInput!): Boolean!
+        createBannerConfiguration(input: CreateBannerConfigurationInput!): BannerConfiguration!
+        updateBannerConfiguration(input: UpdateBannerConfigurationInput!): BannerConfiguration!
+        deleteBannerConfiguration(id: ID!): Boolean!
     }
 `;
 
@@ -101,6 +167,8 @@ export const shopApiExtensions = gql`
     ${commonApiExtensions}
 
     extend type Query {
+        "The banner to show on the current channel right now, or null."
+        activeBanner: Banner
         banner(id: ID!): Banner
         bannerByName(name: String!): Banner
     }
