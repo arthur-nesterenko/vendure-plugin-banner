@@ -18,3 +18,12 @@ export const GET_BANNER_SHOP = gql`
     }
     ${BANNER_FRAGMENT}
 `;
+
+export const GET_ACTIVE_BANNER = gql`
+    query GetActiveBanner {
+        activeBanner {
+            id
+            name
+        }
+    }
+`;

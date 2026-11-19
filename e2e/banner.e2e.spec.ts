@@ -18,8 +18,10 @@ import {
     DELETE_BANNER,
     DELETE_BANNER_SECTION,
     GET_ASSET_LIST,
+    CREATE_BANNER_CONFIGURATION,
+    UPDATE_BANNER_CONFIGURATION,
 } from './graphql/admin-queries';
-import { GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
+import { GET_ACTIVE_BANNER, GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
 import { CreateBannerInput, BannerSectionInput } from '../src/generated-admin-types';
 
 const sqliteDataDir = path.join(__dirname, '__data__');
@@ -629,5 +631,58 @@ describe('Banner Shop API', () => {
         ).rejects.toThrow();
 
         await expect(shopClient.query(GET_BANNER_SHOP, { id: result.id })).rejects.toThrow();
+    });
+});
+
+describe('Banner configurations', () => {
+    const create = async (input: Record<string, any>) =>
+        (await adminClient.query(CREATE_BANNER_CONFIGURATION, { input })).createBannerConfiguration;
+    const active = async () => (await shopClient.query(GET_ACTIVE_BANNER)).activeBanner;
+
+    it('resolves the active banner by specificity, order and request-time schedule', async () => {
+        const fallback = await createBanner({ name: 'cfg_fallback' });
+        const first = await createBanner({ name: 'cfg_first' });
+        const second = await createBanner({ name: 'cfg_second' });
+
+        // Nothing configured for this test yet, so (ignoring other tests' data) start with the global fallback.
+        const global = await create({
+            name: 'global',
+            allChannels: true,
+            priority: 0,
+            items: [{ bannerId: fallback.id }],
+        });
+        expect((await active()).name).toBe('cfg_fallback');
+
+        // Channel-specific config wins; its first item is scheduled in the future, so the second is returned.
+        const specific = await create({
+            name: 'default channel',
+            channelIds: ['T_1'],
+            items: [
+                { bannerId: first.id, position: 0, startsAt: new Date(Date.now() + 3600_000).toISOString() },
+                { bannerId: second.id, position: 1 },
+            ],
+        });
+        expect(specific.channels).toHaveLength(1);
+        expect((await active()).name).toBe('cfg_second');
+
+        // Disabling the specific config falls back to the global one again.
+        await adminClient.query(UPDATE_BANNER_CONFIGURATION, { input: { id: specific.id, enabled: false } });
+        expect((await active()).name).toBe('cfg_fallback');
+
+        await adminClient.query(UPDATE_BANNER_CONFIGURATION, { input: { id: global.id, enabled: false } });
+        expect(await active()).toBeNull();
+    });
+
+    it('rejects ambiguous channels and invalid date ranges', async () => {
+        await expect(create({ name: 'bad', allChannels: true, channelIds: ['T_1'] })).rejects.toThrow();
+        await expect(create({ name: 'bad' })).rejects.toThrow();
+        await expect(
+            create({
+                name: 'bad',
+                allChannels: true,
+                startsAt: '2026-02-01T00:00:00Z',
+                endsAt: '2026-01-01T00:00:00Z',
+            }),
+        ).rejects.toThrow();
     });
 });

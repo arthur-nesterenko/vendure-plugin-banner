@@ -51,3 +51,30 @@ export const GET_ASSET_LIST = gql`
         }
     }
 `;
+
+export const CREATE_BANNER_CONFIGURATION = gql`
+    mutation CreateBannerConfiguration($input: CreateBannerConfigurationInput!) {
+        createBannerConfiguration(input: $input) {
+            id
+            allChannels
+            channels {
+                id
+            }
+            items {
+                position
+                banner {
+                    id
+                }
+            }
+        }
+    }
+`;
+
+export const UPDATE_BANNER_CONFIGURATION = gql`
+    mutation UpdateBannerConfiguration($input: UpdateBannerConfigurationInput!) {
+        updateBannerConfiguration(input: $input) {
+            id
+            enabled
+        }
+    }
+`;
