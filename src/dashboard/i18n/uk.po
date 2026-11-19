@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Add banner"
-msgstr ""
+msgstr "Додати банер"
 
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
@@ -23,15 +23,15 @@ msgstr "Додати секцію"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "All channels"
-msgstr ""
+msgstr "Усі канали"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "All channels (fallback)"
-msgstr ""
+msgstr "Усі канали (запасний варіант)"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Banner configurations"
-msgstr ""
+msgstr "Конфігурації банерів"
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
@@ -56,7 +56,7 @@ msgstr "Змінити"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Channels"
-msgstr ""
+msgstr "Канали"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
@@ -64,11 +64,11 @@ msgstr "Колекція"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Configuration created"
-msgstr ""
+msgstr "Конфігурацію створено"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Configuration updated"
-msgstr ""
+msgstr "Конфігурацію оновлено"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -89,7 +89,7 @@ msgstr "Створити банер"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Create configuration"
-msgstr ""
+msgstr "Створити конфігурацію"
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Delete"
@@ -118,11 +118,11 @@ msgstr "Увімкнено"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Ends at"
-msgstr ""
+msgstr "Закінчується"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Ends at (optional)"
-msgstr ""
+msgstr "Закінчується (необов’язково)"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -134,7 +134,7 @@ msgstr "Не вдалося видалити секцію"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Failed to save configuration"
-msgstr ""
+msgstr "Не вдалося зберегти конфігурацію"
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Failed to update banner"
@@ -142,7 +142,7 @@ msgstr "Не вдалося оновити банер"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Higher priority wins among configurations with the same scope."
-msgstr ""
+msgstr "Серед конфігурацій з однаковою областю перемагає вищий пріоритет."
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -167,7 +167,7 @@ msgstr "Новий банер"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "New configuration"
-msgstr ""
+msgstr "Нова конфігурація"
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
@@ -179,7 +179,7 @@ msgstr "Секцій ще немає. Натисніть \"Додати секц
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Priority"
-msgstr ""
+msgstr "Пріоритет"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
@@ -207,7 +207,7 @@ msgstr "Секції"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Select banner"
-msgstr ""
+msgstr "Оберіть банер"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Select cover image"
@@ -219,15 +219,15 @@ msgstr "Вибрати обкладинку"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Starts at"
-msgstr ""
+msgstr "Починається"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Starts at (optional)"
-msgstr ""
+msgstr "Починається (необов’язково)"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "The first enabled, in-schedule banner from the top of this list is shown."
-msgstr ""
+msgstr "Показується перший увімкнений банер зі списку, чий розклад зараз активний."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"

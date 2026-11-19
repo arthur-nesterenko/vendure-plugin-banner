@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Add banner"
-msgstr ""
+msgstr "Dodaj baner"
 
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
@@ -23,15 +23,15 @@ msgstr "Dodaj sekcję"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "All channels"
-msgstr ""
+msgstr "Wszystkie kanały"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "All channels (fallback)"
-msgstr ""
+msgstr "Wszystkie kanały (domyślnie)"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Banner configurations"
-msgstr ""
+msgstr "Konfiguracje banerów"
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
@@ -56,7 +56,7 @@ msgstr "Zmień"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Channels"
-msgstr ""
+msgstr "Kanały"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
@@ -64,11 +64,11 @@ msgstr "Kolekcja"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Configuration created"
-msgstr ""
+msgstr "Konfiguracja utworzona"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Configuration updated"
-msgstr ""
+msgstr "Konfiguracja zaktualizowana"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -89,7 +89,7 @@ msgstr "Utwórz baner"
 
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Create configuration"
-msgstr ""
+msgstr "Utwórz konfigurację"
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Delete"
@@ -118,11 +118,11 @@ msgstr "Włączony"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Ends at"
-msgstr ""
+msgstr "Kończy się"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Ends at (optional)"
-msgstr ""
+msgstr "Kończy się (opcjonalnie)"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -134,7 +134,7 @@ msgstr "Nie udało się usunąć sekcji"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Failed to save configuration"
-msgstr ""
+msgstr "Nie udało się zapisać konfiguracji"
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Failed to update banner"
@@ -142,7 +142,7 @@ msgstr "Nie udało się zaktualizować banera"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Higher priority wins among configurations with the same scope."
-msgstr ""
+msgstr "Wśród konfiguracji o tym samym zakresie wygrywa wyższy priorytet."
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -167,7 +167,7 @@ msgstr "Nowy baner"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "New configuration"
-msgstr ""
+msgstr "Nowa konfiguracja"
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
@@ -179,7 +179,7 @@ msgstr "Nie ma jeszcze sekcji. Kliknij \"Dodaj sekcję\", aby utworzyć."
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Priority"
-msgstr ""
+msgstr "Priorytet"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
@@ -207,7 +207,7 @@ msgstr "Sekcje"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Select banner"
-msgstr ""
+msgstr "Wybierz baner"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Select cover image"
@@ -219,15 +219,15 @@ msgstr "Wybierz zdjęcie okładki"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Starts at"
-msgstr ""
+msgstr "Zaczyna się"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "Starts at (optional)"
-msgstr ""
+msgstr "Zaczyna się (opcjonalnie)"
 
 #: src/dashboard/components/banner-configuration-detail.tsx
 msgid "The first enabled, in-schedule banner from the top of this list is shown."
-msgstr ""
+msgstr "Wyświetlany jest pierwszy włączony baner z listy, którego harmonogram jest aktywny."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
