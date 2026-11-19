@@ -138,23 +138,25 @@ query {
 }
 ```
 
-## Banner configurations (2.2.0)
+## Banner order per channel (2.2.0)
 
-A `Banner` is global. A **banner configuration** decides which banner a channel shows.
+A `Banner` is global. Each channel has **one ordered list** of banners, and the storefront shows the one that wins right now.
 
-- A configuration applies to explicit `channels`, or to every channel when `allChannels` is `true` (the global fallback). Exactly one of the two must be set.
-- A configuration holds an ordered list of banners. Configurations, items and banners each have an `enabled` flag, and configurations and items accept an optional `startsAt` / `endsAt` window (UTC, `startsAt <= now < endsAt`).
-- Resolution runs per request against the database. There is no cache, scheduler or job.
+Marketers manage it on the **Banners** page: drag banners into order (keyboard accessible), optionally give a banner a start and end date, and press **Save order**. The live banner is highlighted, and scheduled, upcoming, expired and disabled ones are badged. Overlapping dates are flagged before saving.
 
-Resolution rules, in order:
+How the winner is chosen (UTC, `startsAt <= now < endsAt`):
 
-1. Take enabled configurations that apply to the current channel (`RequestContext`) and are inside their window.
-2. Channel-specific configurations come before `allChannels` ones. Within the same scope: `priority` descending, then `id`.
-3. Within a configuration, items by `position`, then `id`. The first item that is enabled, in its window, and whose banner is enabled wins.
-4. A configuration with no eligible item is skipped. If none match, the result is `null`.
+1. Only banners that are **enabled** are candidates. Disabling a banner removes it from the rotation.
+2. A banner whose dates are open right now **overrides** the order (for example Black Friday placed second, with dates).
+3. Otherwise the first banner in the list **without dates** wins. Banners with dates that are not open (future or expired) are skipped.
+4. If nothing qualifies, or the channel has no saved list, `activeBanner` is `null`. There is no global fallback.
+
+To make a banner permanent, drag it to the first place.
+
+Save-time validation gives clear errors: dates must come as a pair with start before end, scheduled windows in one list must not overlap (back-to-back is fine), a banner can be listed once, and channel and banner ids must exist.
 
 ```graphql
-# Shop API
+# Shop API (current channel from the vendure-token header)
 query {
     activeBanner {
         id
@@ -162,11 +164,17 @@ query {
         sections { title description callToAction }
     }
 }
+
+# Admin API
+query { bannerConfiguration(channelId: "1") { activeItemId items { id status banner { name } startsAt endsAt } } }
+mutation {
+    saveBannerConfiguration(input: { channelId: "1", items: [{ bannerId: "1" }, { bannerId: "2", startsAt: "2026-11-27T00:00:00Z", endsAt: "2026-11-30T00:00:00Z" }] }) { id }
+}
 ```
 
-`banner(id)` and `bannerByName(name)` are unchanged. The Admin API adds `bannerConfigurations`, `bannerConfiguration`, `createBannerConfiguration`, `updateBannerConfiguration` and `deleteBannerConfiguration`, guarded by the existing `Banner` permissions. Mutations publish a `BannerConfigurationEvent`. Passing `items` or `channelIds` on update replaces the stored list.
+`status` is one of `ACTIVE`, `SCHEDULED_OVERRIDE_ACTIVE`, `UPCOMING`, `EXPIRED`, `QUEUED_FALLBACK`, `BANNER_DISABLED`. It is computed on the server by the same function the storefront uses, so the dashboard and the shop never disagree. `banner(id)` and `bannerByName(name)` are unchanged. Saving publishes a `BannerConfigurationEvent` and uses the existing `Banner` permissions.
 
-Upgrading needs a database migration (new tables `banner_configuration`, `banner_configuration_item` and the join table `banner_configuration_channels_channel`). The `banner` table is unchanged. Migration steps and SQL: [docs/migration-2.2.0.md](docs/migration-2.2.0.md). See [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md) for why configurations are not `ChannelAware`.
+Upgrading needs a database migration (two new tables): see [docs/migration-2.2.0.md](docs/migration-2.2.0.md). For why the configuration is not `ChannelAware`, see [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md).
 
 ## Events
 
