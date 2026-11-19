@@ -138,6 +138,36 @@ query {
 }
 ```
 
+## Banner configurations (2.2.0)
+
+A `Banner` is global. A **banner configuration** decides which banner a channel shows.
+
+- A configuration applies to explicit `channels`, or to every channel when `allChannels` is `true` (the global fallback). Exactly one of the two must be set.
+- A configuration holds an ordered list of banners. Configurations, items and banners each have an `enabled` flag, and configurations and items accept an optional `startsAt` / `endsAt` window (UTC, `startsAt <= now < endsAt`).
+- Resolution runs per request against the database. There is no cache, scheduler or job.
+
+Resolution rules, in order:
+
+1. Take enabled configurations that apply to the current channel (`RequestContext`) and are inside their window.
+2. Channel-specific configurations come before `allChannels` ones. Within the same scope: `priority` descending, then `id`.
+3. Within a configuration, items by `position`, then `id`. The first item that is enabled, in its window, and whose banner is enabled wins.
+4. A configuration with no eligible item is skipped. If none match, the result is `null`.
+
+```graphql
+# Shop API
+query {
+    activeBanner {
+        id
+        name
+        sections { title description callToAction }
+    }
+}
+```
+
+`banner(id)` and `bannerByName(name)` are unchanged. The Admin API adds `bannerConfigurations`, `bannerConfiguration`, `createBannerConfiguration`, `updateBannerConfiguration` and `deleteBannerConfiguration`, guarded by the existing `Banner` permissions. Mutations publish a `BannerConfigurationEvent`. Passing `items` or `channelIds` on update replaces the stored list.
+
+Upgrading needs a database migration (new tables `banner_configuration`, `banner_configuration_item` and the join table `banner_configuration_channels_channel`). The `banner` table is unchanged. See [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md) for why configurations are not `ChannelAware`.
+
 ## Events
 
 The plugin publishes a `BannerEvent` on Vendure's `EventBus` whenever a banner is created, updated, or deleted. Subscribe to it for cache invalidation, audit logs, or any other side effect that needs to react to banner changes.
