@@ -29,6 +29,10 @@ msgstr "Усі канали"
 msgid "All channels (fallback)"
 msgstr "Усі канали (запасний варіант)"
 
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Banner"
+msgstr "Банер"
+
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Banner configurations"
 msgstr "Конфігурації банерів"
@@ -157,6 +161,14 @@ msgid "Loading..."
 msgstr "Завантаження..."
 
 #: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Move down"
+msgstr "Перемістити вниз"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Move up"
+msgstr "Перемістити вгору"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Name"
 msgstr "Назва"
@@ -184,6 +196,10 @@ msgstr "Пріоритет"
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Продукт"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Remove banner"
+msgstr "Видалити банер"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Search for a collection..."

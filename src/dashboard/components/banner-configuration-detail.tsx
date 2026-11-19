@@ -20,6 +20,7 @@ import type { DashboardRouteDefinition } from '@vendure/dashboard';
 import { AnyRoute, useNavigate } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from 'lucide-react';
+import { useEffect } from 'react';
 import { useFieldArray } from 'react-hook-form';
 import { toast } from 'sonner';
 import { graphql } from '@/gql';
@@ -137,6 +138,24 @@ const toLocalInput = (iso?: string | null) =>
         : '';
 const fromLocalInput = (value: string) => (value ? new Date(value).toISOString() : null);
 
+const emptyValues = {
+    id: '',
+    name: '',
+    enabled: true,
+    allChannels: true,
+    priority: 0,
+    startsAt: null,
+    endsAt: null,
+    channelIds: [] as string[],
+    items: [] as unknown[],
+};
+
+// Blank rows (no banner chosen yet) are dropped instead of failing the whole save.
+const withoutBlankItems = (values: any) => ({
+    ...values,
+    items: (values.items ?? []).filter((i: any) => i.bannerId),
+});
+
 function BannerConfigurationDetailPage({ route }: { route: AnyRoute }) {
     const { t } = useLingui();
     const params = route.useParams();
@@ -158,21 +177,24 @@ function BannerConfigurationDetailPage({ route }: { route: AnyRoute }) {
         createDocument,
         updateDocument,
         setValuesForUpdate: (config: any) => ({
-            id: config?.id ?? '',
-            name: config?.name ?? '',
-            enabled: config?.enabled ?? true,
-            allChannels: config?.allChannels ?? true,
-            priority: config?.priority ?? 0,
-            startsAt: config?.startsAt ?? null,
-            endsAt: config?.endsAt ?? null,
-            channelIds: (config?.channels ?? []).map((c: any) => c.id),
-            items: (config?.items ?? []).map((i: any) => ({
+            ...emptyValues,
+            id: config.id,
+            name: config.name,
+            enabled: config.enabled,
+            allChannels: config.allChannels,
+            priority: config.priority,
+            startsAt: config.startsAt ?? null,
+            endsAt: config.endsAt ?? null,
+            channelIds: config.channels.map((c: any) => c.id),
+            items: config.items.map((i: any) => ({
                 bannerId: i.banner.id,
                 enabled: i.enabled,
                 startsAt: i.startsAt ?? null,
                 endsAt: i.endsAt ?? null,
             })),
         }),
+        transformCreateInput: withoutBlankItems,
+        transformUpdateInput: withoutBlankItems,
         params: { id: params.id },
         onSuccess: async (data: any) => {
             toast.success(creating ? t`Configuration created` : t`Configuration updated`);
@@ -189,6 +211,12 @@ function BannerConfigurationDetailPage({ route }: { route: AnyRoute }) {
             });
         },
     });
+
+    // For a new entity the form engine derives defaults from the GraphQL input type
+    // (booleans false, one blank list row), so apply the intended defaults once.
+    useEffect(() => {
+        if (creating) form.reset(emptyValues);
+    }, [creating, form]);
 
     const items = useFieldArray({ control: form.control, name: 'items' as never });
     const allChannels = form.watch('allChannels' as never) as unknown as boolean;
@@ -313,19 +341,28 @@ function BannerConfigurationDetailPage({ route }: { route: AnyRoute }) {
                     {items.fields.map((item, index) => (
                         <div
                             key={item.id}
-                            className="mb-2 flex flex-wrap items-center gap-2 rounded border p-2"
+                            className="mb-2 grid items-end gap-3 rounded border p-3 md:grid-cols-[2fr_auto_1.5fr_1.5fr_auto]"
                         >
-                            <select
-                                className="h-9 rounded-md border bg-background px-2 text-sm"
-                                {...form.register(`items.${index}.bannerId` as never)}
-                            >
-                                <option value="">{t`Select banner`}</option>
-                                {banners.map(b => (
-                                    <option key={b.id} value={b.id}>
-                                        {b.name}
-                                    </option>
-                                ))}
-                            </select>
+                            <FormFieldWrapper
+                                control={form.control}
+                                name={`items.${index}.bannerId` as never}
+                                label={<Trans>Banner</Trans>}
+                                render={({ field }) => (
+                                    <select
+                                        id={`item-banner-${index}`}
+                                        className="h-9 rounded-md border bg-background px-2 text-sm"
+                                        value={field.value ?? ''}
+                                        onChange={e => field.onChange(e.target.value)}
+                                    >
+                                        <option value="">{t`Select banner`}</option>
+                                        {banners.map(b => (
+                                            <option key={b.id} value={b.id}>
+                                                {b.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                )}
+                            />
                             <FormFieldWrapper
                                 control={form.control}
                                 name={`items.${index}.enabled` as never}
@@ -351,32 +388,37 @@ function BannerConfigurationDetailPage({ route }: { route: AnyRoute }) {
                                     )}
                                 />
                             ))}
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                disabled={index === 0}
-                                onClick={() => items.move(index, index - 1)}
-                            >
-                                <ArrowUpIcon className="h-4 w-4" />
-                            </Button>
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                disabled={index === items.fields.length - 1}
-                                onClick={() => items.move(index, index + 1)}
-                            >
-                                <ArrowDownIcon className="h-4 w-4" />
-                            </Button>
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                onClick={() => items.remove(index)}
-                            >
-                                <TrashIcon className="h-4 w-4" />
-                            </Button>
+                            <div className="flex gap-1">
+                                <Button
+                                    type="button"
+                                    size="icon"
+                                    variant="ghost"
+                                    disabled={index === 0}
+                                    aria-label={t`Move up`}
+                                    onClick={() => items.move(index, index - 1)}
+                                >
+                                    <ArrowUpIcon className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                    type="button"
+                                    size="icon"
+                                    variant="ghost"
+                                    disabled={index === items.fields.length - 1}
+                                    aria-label={t`Move down`}
+                                    onClick={() => items.move(index, index + 1)}
+                                >
+                                    <ArrowDownIcon className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                    type="button"
+                                    size="icon"
+                                    variant="ghost"
+                                    aria-label={t`Remove banner`}
+                                    onClick={() => items.remove(index)}
+                                >
+                                    <TrashIcon className="h-4 w-4" />
+                                </Button>
+                            </div>
                         </div>
                     ))}
                     <Button

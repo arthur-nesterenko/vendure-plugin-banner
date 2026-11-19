@@ -29,6 +29,10 @@ msgstr "Wszystkie kanały"
 msgid "All channels (fallback)"
 msgstr "Wszystkie kanały (domyślnie)"
 
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Banner"
+msgstr "Baner"
+
 #: src/dashboard/components/banner-configuration-list.tsx
 msgid "Banner configurations"
 msgstr "Konfiguracje banerów"
@@ -157,6 +161,14 @@ msgid "Loading..."
 msgstr "Ładowanie..."
 
 #: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Move down"
+msgstr "Przenieś w dół"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Move up"
+msgstr "Przenieś w górę"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Name"
 msgstr "Nazwa"
@@ -184,6 +196,10 @@ msgstr "Priorytet"
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Produkt"
+
+#: src/dashboard/components/banner-configuration-detail.tsx
+msgid "Remove banner"
+msgstr "Usuń baner"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Search for a collection..."
