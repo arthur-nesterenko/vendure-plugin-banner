@@ -17,7 +17,9 @@ const item = (bannerId: number, o: Partial<ResolvableItem> = {}): ResolvableItem
     banner: { id: bannerId, enabled: true },
     ...o,
 });
-const config = (o: Partial<ResolvableConfiguration> & { items: ResolvableItem[] }): ResolvableConfiguration => ({
+const config = (
+    o: Partial<ResolvableConfiguration> & { items: ResolvableItem[] },
+): ResolvableConfiguration => ({
     id: ++seq,
     enabled: true,
     allChannels: false,

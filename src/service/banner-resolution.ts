@@ -21,7 +21,7 @@ export interface ResolvableConfiguration extends Schedulable {
     items: ResolvableItem[];
 }
 
-const cmpId = (a: ID, b: ID) => (Number(a) - Number(b) || String(a).localeCompare(String(b)));
+const cmpId = (a: ID, b: ID) => Number(a) - Number(b) || String(a).localeCompare(String(b));
 
 /** Half-open UTC window: startsAt <= now < endsAt. Missing bound = open. */
 export function isWithinWindow({ startsAt, endsAt }: Schedulable, now: Date): boolean {

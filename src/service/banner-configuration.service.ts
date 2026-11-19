@@ -60,7 +60,10 @@ export class BannerConfigurationService {
 
     async findAll(ctx: RequestContext, options?: any): Promise<PaginatedList<BannerConfiguration>> {
         const [items, totalItems] = await this.listQueryBuilder
-            .build<BannerConfiguration>(BannerConfiguration, options || undefined, { ctx, relations: RELATIONS })
+            .build<BannerConfiguration>(BannerConfiguration, options || undefined, {
+                ctx,
+                relations: RELATIONS,
+            })
             .getManyAndCount();
         return { items: items.map(sortItems), totalItems };
     }
@@ -121,7 +124,9 @@ export class BannerConfigurationService {
         existing.endsAt = endsAt ?? null;
         existing.channels = await this.loadChannels(ctx, channelIds);
         if (input.items) {
-            await this.connection.getRepository(ctx, BannerConfigurationItem).delete({ configuration: { id } });
+            await this.connection
+                .getRepository(ctx, BannerConfigurationItem)
+                .delete({ configuration: { id } });
             existing.items = await this.buildItems(ctx, input.items);
         }
         await repo.save(existing);
@@ -187,6 +192,8 @@ export class BannerConfigurationService {
 }
 
 function sortItems(config: BannerConfiguration): BannerConfiguration {
-    config.items = [...(config.items ?? [])].sort((a, b) => a.position - b.position || Number(a.id) - Number(b.id));
+    config.items = [...(config.items ?? [])].sort(
+        (a, b) => a.position - b.position || Number(a.id) - Number(b.id),
+    );
     return config;
 }
