@@ -84,10 +84,8 @@ function BannerListPage({ route }: { route: any }) {
         >
             <ActionBarItem itemId="create-banner">
                 <Button
-                className="cursor-pointer"
-                    onClick={() =>
-                        navigate({ to: '/banners/$id', params: { id: 'new' } } as any)
-                    }
+                    className="cursor-pointer"
+                    onClick={() => navigate({ to: '/banners/$id', params: { id: 'new' } } as any)}
                 >
                     <PlusIcon className="mr-2 h-4 w-4" />
                     <Trans>Create Banner</Trans>
