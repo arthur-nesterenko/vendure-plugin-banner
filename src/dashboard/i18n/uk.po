@@ -13,43 +13,65 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first} and {second} have overlapping dates"
 msgstr "{first} і {second} мають дати, що перетинаються"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first}: set both a start and an end date, or neither"
 msgstr "{first}: вкажіть і дату початку, і дату завершення, або жодної"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first}: the start must be before the end"
 msgstr "{first}: початок має бути раніше за завершення"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Add banner"
-msgstr "Додати банер"
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "{nextName} starts {nextWhen} ({nextAt})."
+msgstr "{nextName} починається {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "A scheduled banner replaces the default banner between its start and end dates. Times use your browser's time zone: {timeZone}."
+msgstr "Банер за розкладом замінює типовий між датами початку й завершення. Час подано за часовим поясом вашого браузера: {timeZone}."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Add default banner"
+msgstr "Додати типовий банер"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Add scheduled banner"
+msgstr "Додати банер за розкладом"
 
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Додати секцію"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "After {nextAt}, no banner is shown."
+msgstr "Після {nextAt} банер не показується."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Backup"
+msgstr "Запасний"
+
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Banner configuration"
+msgstr "Налаштування банерів"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banner configuration saved"
+msgstr "Налаштування банерів збережено"
+
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
 msgstr "Банер успішно створено"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Banner disabled"
-msgstr "Банер вимкнено"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Banner order saved"
-msgstr "Порядок банерів збережено"
 
 #: src/dashboard/components/banner-tabs.tsx
 msgid "Banner sections"
 msgstr "Розділи банерів"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Banner to add"
 msgstr "Банер для додавання"
 
@@ -57,7 +79,7 @@ msgstr "Банер для додавання"
 msgid "Banner updated successfully"
 msgstr "Банер успішно оновлено"
 
-#: src/dashboard/components/banner-channel-order-page.tsx
+#: src/dashboard/components/banner-configuration-page.tsx
 #: src/dashboard/components/banner-list.tsx
 #: src/dashboard/components/banner-tabs.tsx
 msgid "Banners"
@@ -71,22 +93,25 @@ msgstr "Виклик до дії"
 msgid "Change"
 msgstr "Змінити"
 
-#: src/dashboard/components/banner-channel-order.tsx
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Channel"
 msgstr "Канал"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Choose a banner"
 msgstr "Оберіть банер"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Choose which banner your storefront shows in each channel."
+msgstr "Оберіть, який банер показує ваша вітрина в кожному каналі."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Колекція"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Could not save the banner order"
-msgstr "Не вдалося зберегти порядок банерів"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Could not save the banner configuration"
+msgstr "Не вдалося зберегти налаштування банерів"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -104,7 +129,19 @@ msgstr "Створити"
 msgid "Create Banner"
 msgstr "Створити банер"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Dates are saved as exact moments, so the storefront switches at the same time everywhere. Scheduled banners cannot overlap, so their order does not matter."
+msgstr "Дати зберігаються як точні моменти, тому вітрина перемикається одночасно всюди. Банери за розкладом не можуть перетинатися, тому їхній порядок не має значення."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Default banner, first in the list."
+msgstr "Типовий банер, перший у списку."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Default banners"
+msgstr "Типові банери"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Default channel"
 msgstr "Основний канал"
 
@@ -116,11 +153,12 @@ msgstr "Видалити"
 msgid "Description"
 msgstr "Опис"
 
+#: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Drag to reorder. Press space, then use the arrow keys."
 msgstr "Перетягніть, щоб змінити порядок. Натисніть пробіл, потім стрілки."
 
@@ -128,22 +166,23 @@ msgstr "Перетягніть, щоб змінити порядок. Натис
 msgid "e.g. Shop Now"
 msgstr "напр. Купити зараз"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Each channel has its own list. The banners themselves are shared, so the same banner can be in several lists. A channel without a saved list shows no banner."
-msgstr "Кожен канал має власний список. Самі банери спільні, тож один банер може бути в кількох списках. Канал без збереженого списку не показує жодного банера."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+msgstr "Кожен канал має власні налаштування. Банери спільні, тож один банер можна використати в кількох каналах. Канал без банерів нічого не показує."
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Ended"
+msgstr "Завершено"
+
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Ends"
 msgstr "Закінчується"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Expired"
-msgstr "Завершено"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -157,13 +196,9 @@ msgstr "Не вдалося видалити секцію"
 msgid "Failed to update banner"
 msgstr "Не вдалося оновити банер"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Homepage banner order"
-msgstr "Порядок банерів на головній"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Its end date has passed, so it is no longer shown. Remove it or set new dates."
-msgstr "Дата завершення минула, тож банер більше не показується. Приберіть його або вкажіть нові дати."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "First"
+msgstr "Перший"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -173,13 +208,14 @@ msgstr "Пейзажні зображення найкраще підходят�
 msgid "Link"
 msgstr "Посилання"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Live now"
 msgstr "Показується зараз"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Live now (scheduled)"
-msgstr "Показується зараз (за розкладом)"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Live now on {channelName}: {liveName}"
+msgstr "Зараз показується в каналі {channelName}: {liveName}"
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "Loading..."
@@ -197,49 +233,49 @@ msgstr "Назва"
 msgid "New Banner"
 msgstr "Новий банер"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Next in line"
-msgstr "Наступний у черзі"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "No banners in this channel's list yet. Until you add one and save, the storefront shows no banner for this channel."
-msgstr "У списку цього каналу ще немає банерів. Доки ви не додасте банер і не збережете, вітрина не показує для цього каналу жодного банера."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "No default banners yet."
+msgstr "Типових банерів ще немає."
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
 msgstr "Результатів не знайдено"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "No scheduled banners."
+msgstr "Банерів за розкладом немає."
+
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "Секцій ще немає. Натисніть \"Додати секцію\", щоб створити."
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Not shown right now. It becomes the live banner if the ones before it end or are switched off."
-msgstr "Зараз не показується. Він стане активним, якщо банери перед ним завершаться або будуть вимкнені."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Nothing is live on {channelName}"
+msgstr "У каналі {channelName} зараз нічого не показується"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Not shown yet. It replaces the first banner from its start date."
-msgstr "Ще не показується. Із дати початку він замінить перший банер."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Optional dates use your browser's time zone: {timeZone}."
-msgstr "Необов'язкові дати вказуються в часовому поясі вашого браузера: {timeZone}."
-
-#: src/dashboard/components/banner-tabs.tsx
-msgid "Order by channel"
-msgstr "Порядок за каналами"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "On {nextAt}, {nextName} is shown."
+msgstr "З {nextAt} показуватиметься {nextName}."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Продукт"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Remove from list"
 msgstr "Прибрати зі списку"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Save order"
-msgstr "Зберегти порядок"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Scheduled banner, shown until {liveUntil}."
+msgstr "Банер за розкладом, показується до {liveUntil}."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Scheduled banners"
+msgstr "Банери за розкладом"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Search for a collection..."
@@ -269,29 +305,18 @@ msgstr "Виберіть обкладинку"
 msgid "Select Cover Image"
 msgstr "Вибрати обкладинку"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Set both a start and an end date to schedule a banner, or leave both empty. Dates are saved as exact moments, so the storefront switches at the same instant everywhere; an admin in another time zone sees the same dates in their own local time."
-msgstr "Щоб запланувати банер, вкажіть і дату початку, і дату завершення, або залиште обидві порожніми. Дати зберігаються як точні моменти, тому вітрина перемикається одночасно для всіх; адміністратор в іншому часовому поясі бачить ті самі дати за своїм місцевим часом."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Shown on the storefront right now."
-msgstr "Показується на вітрині просто зараз."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Shown right now because its dates are open. The first banner returns after the end date."
-msgstr "Показується зараз, бо його дати діють. Після дати завершення повернеться перший банер."
-
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Starts"
 msgstr "Починається"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Switched off on the Banners tab, so it is skipped here until you enable it."
-msgstr "Вимкнено на вкладці «Банери», тому тут пропускається, доки ви його не ввімкнете."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "The first enabled banner is shown. The others are backups. Drag to change the order."
+msgstr "Показується перший увімкнений банер. Решта — запасні. Перетягніть, щоб змінити порядок."
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "The storefront shows the first active banner in this list; a scheduled banner replaces it while its dates are open."
-msgstr "Вітрина показує перший активний банер зі списку; запланований банер замінює його, поки його дати діють."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "The storefront shows no banner. Add an enabled default banner to fix this."
+msgstr "Вітрина не показує банер. Додайте увімкнений типовий банер, щоб це виправити."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
@@ -301,15 +326,15 @@ msgstr "Заголовок"
 msgid "Unknown error"
 msgstr "Невідома помилка"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Unsaved changes. Save to see which banner will be live."
-msgstr "Є незбережені зміни. Збережіть, щоб побачити, який банер буде показано."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Unsaved changes. The summary above shows what is live until you save."
+msgstr "Є незбережені зміни. Підсумок угорі показує, що діє зараз, доки ви не збережете."
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Untitled Section"
 msgstr "Секція без назви"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Upcoming"
 msgstr "Незабаром"
 

@@ -13,43 +13,65 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first} and {second} have overlapping dates"
 msgstr "{first} i {second} mają nakładające się daty"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first}: set both a start and an end date, or neither"
 msgstr "{first}: ustaw datę rozpoczęcia i zakończenia albo żadnej"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{first}: the start must be before the end"
 msgstr "{first}: początek musi być przed końcem"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Add banner"
-msgstr "Dodaj baner"
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "{nextName} starts {nextWhen} ({nextAt})."
+msgstr "{nextName} startuje {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "A scheduled banner replaces the default banner between its start and end dates. Times use your browser's time zone: {timeZone}."
+msgstr "Zaplanowany baner zastępuje domyślny między datą rozpoczęcia a zakończenia. Godziny podano w strefie czasowej przeglądarki: {timeZone}."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Add default banner"
+msgstr "Dodaj baner domyślny"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Add scheduled banner"
+msgstr "Dodaj zaplanowany baner"
 
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Dodaj sekcję"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "After {nextAt}, no banner is shown."
+msgstr "Po {nextAt} żaden baner nie jest wyświetlany."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Backup"
+msgstr "Zapasowy"
+
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-tabs.tsx
+msgid "Banner configuration"
+msgstr "Konfiguracja banerów"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banner configuration saved"
+msgstr "Zapisano konfigurację banerów"
+
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 msgid "Banner created successfully"
 msgstr "Baner został pomyślnie utworzony"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Banner disabled"
-msgstr "Baner wyłączony"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Banner order saved"
-msgstr "Kolejność banerów zapisana"
 
 #: src/dashboard/components/banner-tabs.tsx
 msgid "Banner sections"
 msgstr "Sekcje banerów"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Banner to add"
 msgstr "Baner do dodania"
 
@@ -57,7 +79,7 @@ msgstr "Baner do dodania"
 msgid "Banner updated successfully"
 msgstr "Baner został pomyślnie zaktualizowany"
 
-#: src/dashboard/components/banner-channel-order-page.tsx
+#: src/dashboard/components/banner-configuration-page.tsx
 #: src/dashboard/components/banner-list.tsx
 #: src/dashboard/components/banner-tabs.tsx
 msgid "Banners"
@@ -71,22 +93,25 @@ msgstr "Wezwanie do działania"
 msgid "Change"
 msgstr "Zmień"
 
-#: src/dashboard/components/banner-channel-order.tsx
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Channel"
 msgstr "Kanał"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Choose a banner"
 msgstr "Wybierz baner"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Choose which banner your storefront shows in each channel."
+msgstr "Wybierz, który baner sklep pokazuje w każdym kanale."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Kolekcja"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Could not save the banner order"
-msgstr "Nie udało się zapisać kolejności banerów"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Could not save the banner configuration"
+msgstr "Nie udało się zapisać konfiguracji banerów"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Cover Image"
@@ -104,7 +129,19 @@ msgstr "Utwórz"
 msgid "Create Banner"
 msgstr "Utwórz baner"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Dates are saved as exact moments, so the storefront switches at the same time everywhere. Scheduled banners cannot overlap, so their order does not matter."
+msgstr "Daty są zapisywane jako dokładne momenty, więc sklep przełącza się w tej samej chwili wszędzie. Zaplanowane banery nie mogą się nakładać, więc ich kolejność nie ma znaczenia."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Default banner, first in the list."
+msgstr "Baner domyślny, pierwszy na liście."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Default banners"
+msgstr "Banery domyślne"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Default channel"
 msgstr "Kanał domyślny"
 
@@ -116,11 +153,12 @@ msgstr "Usuń"
 msgid "Description"
 msgstr "Opis"
 
+#: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Disabled"
 msgstr "Wyłączony"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Drag to reorder. Press space, then use the arrow keys."
 msgstr "Przeciągnij, aby zmienić kolejność. Naciśnij spację, a potem strzałki."
 
@@ -128,22 +166,23 @@ msgstr "Przeciągnij, aby zmienić kolejność. Naciśnij spację, a potem strza
 msgid "e.g. Shop Now"
 msgstr "np. Kup teraz"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Each channel has its own list. The banners themselves are shared, so the same banner can be in several lists. A channel without a saved list shows no banner."
-msgstr "Każdy kanał ma własną listę. Same banery są wspólne, więc ten sam baner może być na kilku listach. Kanał bez zapisanej listy nie pokazuje żadnego banera."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+msgstr "Każdy kanał ma własną konfigurację. Banery są wspólne, więc jeden baner może być użyty w kilku kanałach. Kanał bez banerów nic nie pokazuje."
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
 msgstr "Włączony"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Ended"
+msgstr "Zakończony"
+
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Ends"
 msgstr "Kończy się"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Expired"
-msgstr "Zakończony"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -157,13 +196,9 @@ msgstr "Nie udało się usunąć sekcji"
 msgid "Failed to update banner"
 msgstr "Nie udało się zaktualizować banera"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Homepage banner order"
-msgstr "Kolejność banerów na stronie głównej"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Its end date has passed, so it is no longer shown. Remove it or set new dates."
-msgstr "Data zakończenia minęła, więc baner nie jest już pokazywany. Usuń go lub ustaw nowe daty."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "First"
+msgstr "Pierwszy"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Landscape images work best as banner backgrounds."
@@ -173,13 +208,14 @@ msgstr "Obrazy poziome najlepiej nadają się jako tła banerów."
 msgid "Link"
 msgstr "Link"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Live now"
 msgstr "Wyświetlany teraz"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Live now (scheduled)"
-msgstr "Wyświetlany teraz (wg harmonogramu)"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Live now on {channelName}: {liveName}"
+msgstr "Teraz w kanale {channelName}: {liveName}"
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "Loading..."
@@ -197,49 +233,49 @@ msgstr "Nazwa"
 msgid "New Banner"
 msgstr "Nowy baner"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Next in line"
-msgstr "Następny w kolejce"
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "No banners in this channel's list yet. Until you add one and save, the storefront shows no banner for this channel."
-msgstr "Lista tego kanału nie zawiera jeszcze banerów. Dopóki nie dodasz banera i nie zapiszesz, sklep nie pokazuje dla tego kanału żadnego banera."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "No default banners yet."
+msgstr "Brak banerów domyślnych."
 
 #: src/dashboard/components/banner-section/components/search-results.tsx
 msgid "No results found"
 msgstr "Nie znaleziono wyników"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "No scheduled banners."
+msgstr "Brak zaplanowanych banerów."
+
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "No sections yet. Click \"Add Section\" to create one."
 msgstr "Nie ma jeszcze sekcji. Kliknij \"Dodaj sekcję\", aby utworzyć."
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Not shown right now. It becomes the live banner if the ones before it end or are switched off."
-msgstr "Teraz nie jest pokazywany. Stanie się aktywny, jeśli banery przed nim się zakończą lub zostaną wyłączone."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Nothing is live on {channelName}"
+msgstr "W kanale {channelName} nic się teraz nie wyświetla"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Not shown yet. It replaces the first banner from its start date."
-msgstr "Jeszcze nie jest pokazywany. Od daty rozpoczęcia zastąpi pierwszy baner."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Optional dates use your browser's time zone: {timeZone}."
-msgstr "Opcjonalne daty używają strefy czasowej przeglądarki: {timeZone}."
-
-#: src/dashboard/components/banner-tabs.tsx
-msgid "Order by channel"
-msgstr "Kolejność według kanałów"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "On {nextAt}, {nextName} is shown."
+msgstr "Od {nextAt} wyświetlany będzie {nextName}."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Produkt"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Remove from list"
 msgstr "Usuń z listy"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Save order"
-msgstr "Zapisz kolejność"
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Scheduled banner, shown until {liveUntil}."
+msgstr "Zaplanowany baner, wyświetlany do {liveUntil}."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Scheduled banners"
+msgstr "Zaplanowane banery"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Search for a collection..."
@@ -269,29 +305,18 @@ msgstr "Wybierz zdjęcie okładki"
 msgid "Select Cover Image"
 msgstr "Wybierz zdjęcie okładki"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Set both a start and an end date to schedule a banner, or leave both empty. Dates are saved as exact moments, so the storefront switches at the same instant everywhere; an admin in another time zone sees the same dates in their own local time."
-msgstr "Aby zaplanować baner, ustaw datę rozpoczęcia i zakończenia albo zostaw obie puste. Daty są zapisywane jako dokładne momenty, więc sklep przełącza się w tej samej chwili dla wszystkich; administrator w innej strefie czasowej widzi te same daty według swojego czasu lokalnego."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Shown on the storefront right now."
-msgstr "Pokazywany teraz w sklepie."
-
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Shown right now because its dates are open. The first banner returns after the end date."
-msgstr "Pokazywany teraz, bo jego daty są aktywne. Po dacie zakończenia wróci pierwszy baner."
-
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Starts"
 msgstr "Zaczyna się"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Switched off on the Banners tab, so it is skipped here until you enable it."
-msgstr "Wyłączony na karcie Banery, więc jest tu pomijany, dopóki go nie włączysz."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "The first enabled banner is shown. The others are backups. Drag to change the order."
+msgstr "Wyświetlany jest pierwszy włączony baner. Pozostałe są zapasowe. Przeciągnij, aby zmienić kolejność."
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "The storefront shows the first active banner in this list; a scheduled banner replaces it while its dates are open."
-msgstr "Sklep pokazuje pierwszy aktywny baner z listy; zaplanowany baner zastępuje go, gdy jego daty są aktywne."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "The storefront shows no banner. Add an enabled default banner to fix this."
+msgstr "Sklep nie pokazuje żadnego banera. Dodaj włączony baner domyślny, aby to naprawić."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
@@ -301,15 +326,15 @@ msgstr "Tytuł"
 msgid "Unknown error"
 msgstr "Nieznany błąd"
 
-#: src/dashboard/components/banner-channel-order.tsx
-msgid "Unsaved changes. Save to see which banner will be live."
-msgstr "Niezapisane zmiany. Zapisz, aby zobaczyć, który baner będzie aktywny."
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Unsaved changes. The summary above shows what is live until you save."
+msgstr "Niezapisane zmiany. Podsumowanie powyżej pokazuje, co działa teraz, do czasu zapisu."
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Untitled Section"
 msgstr "Sekcja bez nazwy"
 
-#: src/dashboard/components/banner-channel-order.tsx
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Upcoming"
 msgstr "Nadchodzący"
 
