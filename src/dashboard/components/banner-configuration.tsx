@@ -40,7 +40,15 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CircleAlertIcon, CopyIcon, GripVerticalIcon, RadioIcon, TrashIcon } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import {
+    CircleAlertIcon,
+    CopyIcon,
+    ExternalLinkIcon,
+    GripVerticalIcon,
+    RadioIcon,
+    TrashIcon,
+} from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { graphql, type ResultOf } from '@/gql';
@@ -508,7 +516,7 @@ function ConfigurationEditor({
                                         >
                                             {thumb(row.bannerId)}
                                             <div className="min-w-32 flex-1 space-y-1">
-                                                <div className="font-medium">{nameOf(row.bannerId)}</div>
+                                                <BannerLink id={row.bannerId} name={nameOf(row.bannerId)} />
                                                 <div className="flex flex-wrap gap-1">
                                                     {disabledBadge(row.bannerId)}
                                                     {row.bannerId === liveId && (
@@ -598,7 +606,7 @@ function ConfigurationEditor({
                                     >
                                         {thumb(row.bannerId)}
                                         <div className="min-w-32 flex-1 space-y-1">
-                                            <div className="font-medium">{nameOf(row.bannerId)}</div>
+                                            <BannerLink id={row.bannerId} name={nameOf(row.bannerId)} />
                                             <div className="flex flex-wrap gap-1">
                                                 {disabledBadge(row.bannerId)}
                                                 {isLive && (
@@ -791,6 +799,24 @@ function DateField({
                 </select>
             </div>
         </div>
+    );
+}
+
+// Opens in a new tab so unsaved edits on this screen are not lost.
+function BannerLink({ id, name }: { id: string; name: string }) {
+    const { t } = useLingui();
+    return (
+        <Link
+            // The dashboard router is untyped for plugin routes (same cast as banner-list.tsx).
+            {...({ to: '/banners/$id', params: { id } } as any)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t`Open banner ${name} in a new tab`}
+            className="inline-flex items-center gap-1 font-medium hover:underline"
+        >
+            {name}
+            <ExternalLinkIcon className="h-3 w-3 text-muted-foreground" aria-hidden />
+        </Link>
     );
 }
 

@@ -285,6 +285,10 @@ msgstr "No sections yet. Click \"Add Section\" to create one."
 msgid "Nothing is live on {channelName}"
 msgstr "Nothing is live on {channelName}"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Open banner {name} in a new tab"
+msgstr "Open banner {name} in a new tab"
+
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"
 msgstr "Product"
