@@ -2,6 +2,14 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import {
     Alert,
     AlertDescription,
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
     AlertTitle,
     Badge,
     Button,
@@ -32,12 +40,13 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CircleAlertIcon, GripVerticalIcon, RadioIcon, TrashIcon } from 'lucide-react';
+import { CircleAlertIcon, CopyIcon, GripVerticalIcon, RadioIcon, TrashIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { graphql, type ResultOf } from '@/gql';
 import { InfoHint } from './info-hint';
 import {
+    copyRows,
     formatRelative,
     nextChange,
     nextDay,
@@ -241,6 +250,10 @@ function ConfigurationEditor({
         })),
     );
     const [rows, setRows] = useState<Row[]>(initial);
+    const { channels } = useChannel();
+    const [pendingCopy, setPendingCopy] = useState<
+        { rows: Row[]; from: string; skipped: number } | undefined
+    >();
     const [toAdd, setToAdd] = useState('');
     const [toSchedule, setToSchedule] = useState<Row>({ bannerId: '', startsAt: null, endsAt: null });
     const { defaults, scheduled } = splitItems(rows);
@@ -267,6 +280,45 @@ function ConfigurationEditor({
     const next = nextChange(savedItems, now);
     const liveId = dirty ? undefined : live?.item.bannerId;
     const firstDefaultId = defaults.map(withEnabled).find(r => r.enabled)?.bannerId;
+
+    const channelLabel = (code: string) => (code === DEFAULT_CHANNEL_CODE ? t`Default channel` : code);
+    const applyCopy = (copied: Row[], from: string, skipped: number) => {
+        setRows(ordered(copied));
+        setPendingCopy(undefined);
+        const count = copied.length;
+        toast.success(t`Banners copied from ${from}: ${count}. Press Save to keep them.`, {
+            description:
+                skipped > 0 ? t`Banners skipped because they no longer exist: ${skipped}` : undefined,
+        });
+    };
+    // Loads the other channel's SAVED list into the draft. Nothing is saved until Save.
+    const copyFrom = useMutation({
+        mutationFn: async (source: { id: string; code: string }) => {
+            const data = await api.query(configurationDocument, { channelId: source.id });
+            const sourceRows: Row[] = (data.bannerConfiguration?.items ?? []).map(i => ({
+                bannerId: i.banner.id,
+                startsAt: i.startsAt ?? null,
+                endsAt: i.endsAt ?? null,
+            }));
+            return {
+                ...copyRows(sourceRows, new Set(banners.map(b => b.id))),
+                from: channelLabel(source.code),
+            };
+        },
+        onSuccess: ({ rows: copied, skipped, from }) => {
+            if (copied.length === 0) {
+                toast.info(t`${from} has no banners to copy.`);
+            } else if (rows.length === 0) {
+                applyCopy(copied, from, skipped);
+            } else {
+                setPendingCopy({ rows: copied, from, skipped });
+            }
+        },
+        onError: err =>
+            toast.error(t`Could not load the other channel`, {
+                description: err instanceof Error ? err.message : undefined,
+            }),
+    });
 
     const sensors = useSensors(
         useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -336,6 +388,25 @@ function ConfigurationEditor({
     return (
         <>
             <div className="space-y-6">
+                {channels.length > 1 && (
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                        {channels
+                            .filter(c => c.id !== channelId)
+                            .map(c => (
+                                <Button
+                                    key={c.id}
+                                    type="button"
+                                    size="sm"
+                                    variant="outline"
+                                    disabled={copyFrom.isPending}
+                                    onClick={() => copyFrom.mutate(c)}
+                                >
+                                    <CopyIcon className="h-4 w-4" aria-hidden />
+                                    <Trans>Copy from {channelLabel(c.code)}</Trans>
+                                </Button>
+                            ))}
+                    </div>
+                )}
                 {live ? (
                     <Card>
                         <CardHeader>
@@ -615,6 +686,34 @@ function ConfigurationEditor({
                     <Trans>Save changes</Trans>
                 </Button>
             </div>
+            <AlertDialog open={!!pendingCopy} onOpenChange={open => !open && setPendingCopy(undefined)}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>
+                            <Trans>Replace the banners in {channelName}?</Trans>
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                            <Trans>
+                                This replaces the current default and scheduled banners with the saved ones
+                                from {pendingCopy?.from}. Nothing is saved until you press Save.
+                            </Trans>
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>
+                            <Trans>Cancel</Trans>
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={() =>
+                                pendingCopy &&
+                                applyCopy(pendingCopy.rows, pendingCopy.from, pendingCopy.skipped)
+                            }
+                        >
+                            <Trans>Replace</Trans>
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </>
     );
 }

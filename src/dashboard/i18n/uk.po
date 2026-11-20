@@ -26,6 +26,10 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: початок має бути раніше за завершення"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "{from} has no banners to copy."
+msgstr "У каналі {from} немає банерів для копіювання."
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{label}: date"
 msgstr "{label}: дата"
 
@@ -36,6 +40,10 @@ msgstr "{label}: час"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} починається {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "{skipped} banners were skipped because they no longer exist."
+#~ msgstr ""
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
@@ -104,9 +112,21 @@ msgstr "Банер успішно оновлено"
 msgid "Banners"
 msgstr "Банери"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners copied from {from}: {count}. Press Save to keep them."
+msgstr "Скопійовано банерів із каналу {from}: {count}. Натисніть «Зберегти», щоб залишити їх."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners skipped because they no longer exist: {skipped}"
+msgstr "Пропущено банерів, яких більше не існує: {skipped}"
+
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Call to Action"
 msgstr "Виклик до дії"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Cancel"
+msgstr "Скасувати"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Change"
@@ -127,6 +147,19 @@ msgstr "Оберіть, який банер показує ваша вітрин
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Колекція"
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
+#~ msgstr ""
+
+#. placeholder {0}: channelLabel(c.code)
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Copy from {0}"
+msgstr "Копіювати з {0}"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Could not load the other channel"
+msgstr "Не вдалося завантажити інший канал"
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Could not save the banner configuration"
@@ -160,6 +193,7 @@ msgstr "Типовий банер, перший у списку."
 msgid "Default banners"
 msgstr "Типові банери"
 
+#: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Default channel"
 msgstr "Основний канал"
@@ -281,6 +315,14 @@ msgid "Remove from list"
 msgstr "Прибрати зі списку"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "Replace"
+msgstr "Замінити"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Replace the banners in {channelName}?"
+msgstr "Замінити банери в каналі {channelName}?"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Save changes"
 msgstr "Зберегти зміни"
 
@@ -336,6 +378,11 @@ msgstr "Вітрина не показує банер. Додайте увімк
 #: src/dashboard/components/banner-configuration.tsx
 msgid "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
 msgstr "Ця конфігурація визначає, який банер активний у кожному каналі. Кожен канал має власні налаштування. Банери спільні, тож один банер можна використати в кількох каналах. Канал без банерів нічого не показує."
+
+#. placeholder {0}: pendingCopy?.from
+#: src/dashboard/components/banner-configuration.tsx
+msgid "This replaces the current default and scheduled banners with the saved ones from {0}. Nothing is saved until you press Save."
+msgstr "Поточні типові банери та банери за розкладом буде замінено збереженими з каналу {0}. Нічого не зберігається, доки ви не натиснете «Зберегти»."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"

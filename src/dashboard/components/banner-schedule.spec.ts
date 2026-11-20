@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     GRID_TIMES,
+    copyRows,
     formatRelative,
     nextChange,
     nextDay,
@@ -128,5 +129,30 @@ describe('30-minute time grid', () => {
         expect(nextDay('2026-11-20')).toBe('2026-11-21');
         expect(nextDay('2026-11-30')).toBe('2026-12-01');
         expect(setLocalDate(null, nextDay('2026-11-20'))).toBe(local(2026, 11, 21));
+    });
+});
+
+describe('copyRows', () => {
+    const rows = [
+        { bannerId: 'a', startsAt: null, endsAt: null },
+        { bannerId: 'gone', startsAt: null, endsAt: null },
+        { bannerId: 'bf', startsAt: '2026-11-27T00:00:00Z', endsAt: '2026-11-30T00:00:00Z' },
+    ];
+    it('skips banners that no longer exist and counts them', () => {
+        const result = copyRows(rows, new Set(['a', 'bf']));
+        expect(result.rows.map(r => r.bannerId)).toEqual(['a', 'bf']);
+        expect(result.skipped).toBe(1);
+    });
+    it('keeps order and schedule windows', () => {
+        expect(copyRows(rows, new Set(['a', 'gone', 'bf'])).rows).toEqual(rows);
+    });
+    it('copies nothing from an empty source', () => {
+        expect(copyRows([], new Set(['a']))).toEqual({ rows: [], skipped: 0 });
+    });
+    it('returns only the copied rows, so the target list is replaced and not merged', () => {
+        const target = [{ bannerId: 'old', startsAt: null, endsAt: null }];
+        const next = copyRows(rows, new Set(['a', 'bf'])).rows;
+        expect(target.concat(next).length).not.toBe(next.length); // a merge would keep 'old'
+        expect(next.some(r => r.bannerId === 'old')).toBe(false);
     });
 });

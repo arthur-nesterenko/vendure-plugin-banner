@@ -26,6 +26,10 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: początek musi być przed końcem"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "{from} has no banners to copy."
+msgstr "Kanał {from} nie ma banerów do skopiowania."
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{label}: date"
 msgstr "{label}: data"
 
@@ -36,6 +40,10 @@ msgstr "{label}: godzina"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} startuje {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "{skipped} banners were skipped because they no longer exist."
+#~ msgstr ""
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
@@ -104,9 +112,21 @@ msgstr "Baner został pomyślnie zaktualizowany"
 msgid "Banners"
 msgstr "Banery"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners copied from {from}: {count}. Press Save to keep them."
+msgstr "Skopiowane banery z kanału {from}: {count}. Naciśnij „Zapisz”, aby je zachować."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners skipped because they no longer exist: {skipped}"
+msgstr "Pominięte banery, które już nie istnieją: {skipped}"
+
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Call to Action"
 msgstr "Wezwanie do działania"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Cancel"
+msgstr "Anuluj"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Change"
@@ -127,6 +147,19 @@ msgstr "Wybierz, który baner sklep pokazuje w każdym kanale."
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Kolekcja"
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
+#~ msgstr ""
+
+#. placeholder {0}: channelLabel(c.code)
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Copy from {0}"
+msgstr "Kopiuj z {0}"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Could not load the other channel"
+msgstr "Nie udało się wczytać drugiego kanału"
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Could not save the banner configuration"
@@ -160,6 +193,7 @@ msgstr "Baner domyślny, pierwszy na liście."
 msgid "Default banners"
 msgstr "Banery domyślne"
 
+#: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Default channel"
 msgstr "Kanał domyślny"
@@ -281,6 +315,14 @@ msgid "Remove from list"
 msgstr "Usuń z listy"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "Replace"
+msgstr "Zastąp"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Replace the banners in {channelName}?"
+msgstr "Zastąpić banery w kanale {channelName}?"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Save changes"
 msgstr "Zapisz zmiany"
 
@@ -336,6 +378,11 @@ msgstr "Sklep nie pokazuje żadnego banera. Dodaj włączony baner domyślny, ab
 #: src/dashboard/components/banner-configuration.tsx
 msgid "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
 msgstr "Ta konfiguracja określa, który baner jest aktywny w każdym kanale. Każdy kanał ma własne ustawienia. Banery są wspólne, więc jeden baner można użyć w kilku kanałach. Kanał bez banerów nic nie wyświetla."
+
+#. placeholder {0}: pendingCopy?.from
+#: src/dashboard/components/banner-configuration.tsx
+msgid "This replaces the current default and scheduled banners with the saved ones from {0}. Nothing is saved until you press Save."
+msgstr "Bieżące banery domyślne i zaplanowane zostaną zastąpione zapisanymi z kanału {0}. Nic nie zostanie zapisane, dopóki nie naciśniesz „Zapisz”."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"

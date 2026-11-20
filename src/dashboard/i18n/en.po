@@ -26,6 +26,10 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: the start must be before the end"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "{from} has no banners to copy."
+msgstr "{from} has no banners to copy."
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{label}: date"
 msgstr "{label}: date"
 
@@ -36,6 +40,10 @@ msgstr "{label}: time"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} starts {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "{skipped} banners were skipped because they no longer exist."
+#~ msgstr "{skipped} banners were skipped because they no longer exist."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
@@ -104,9 +112,21 @@ msgstr "Banner updated successfully"
 msgid "Banners"
 msgstr "Banners"
 
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners copied from {from}: {count}. Press Save to keep them."
+msgstr "Banners copied from {from}: {count}. Press Save to keep them."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Banners skipped because they no longer exist: {skipped}"
+msgstr "Banners skipped because they no longer exist: {skipped}"
+
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Call to Action"
 msgstr "Call to Action"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Cancel"
+msgstr "Cancel"
 
 #: src/dashboard/components/banner-section/components/cover-image.tsx
 msgid "Change"
@@ -127,6 +147,19 @@ msgstr "Choose which banner your storefront shows in each channel."
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Collection"
 msgstr "Collection"
+
+#: src/dashboard/components/banner-configuration.tsx
+#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
+#~ msgstr "Copied {count} banners from {from}. Press Save to keep them."
+
+#. placeholder {0}: channelLabel(c.code)
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Copy from {0}"
+msgstr "Copy from {0}"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Could not load the other channel"
+msgstr "Could not load the other channel"
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Could not save the banner configuration"
@@ -160,6 +193,7 @@ msgstr "Default banner, first in the list."
 msgid "Default banners"
 msgstr "Default banners"
 
+#: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Default channel"
 msgstr "Default channel"
@@ -281,6 +315,14 @@ msgid "Remove from list"
 msgstr "Remove from list"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "Replace"
+msgstr "Replace"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Replace the banners in {channelName}?"
+msgstr "Replace the banners in {channelName}?"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "Save changes"
 msgstr "Save changes"
 
@@ -336,6 +378,11 @@ msgstr "The storefront shows no banner. Add an enabled default banner to fix thi
 #: src/dashboard/components/banner-configuration.tsx
 msgid "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
 msgstr "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+
+#. placeholder {0}: pendingCopy?.from
+#: src/dashboard/components/banner-configuration.tsx
+msgid "This replaces the current default and scheduled banners with the saved ones from {0}. Nothing is saved until you press Save."
+msgstr "This replaces the current default and scheduled banners with the saved ones from {0}. Nothing is saved until you press Save."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"

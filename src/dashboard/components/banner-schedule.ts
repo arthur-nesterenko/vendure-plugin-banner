@@ -109,3 +109,13 @@ export function nextDay(date: string): string {
     const [y, m, d] = date.split('-').map(Number);
     return splitLocal(new Date(y, m - 1, d + 1).toISOString()).date;
 }
+
+/**
+ * Rows to copy from another channel's saved list. Banners are global, so a row is valid
+ * for any channel as long as its banner still exists. Others are skipped and counted.
+ * The result replaces the target list; it never merges with it.
+ */
+export function copyRows<R extends { bannerId: string }>(source: R[], existingBannerIds: Set<string>) {
+    const rows = source.filter(r => existingBannerIds.has(r.bannerId));
+    return { rows, skipped: source.length - rows.length };
+}
