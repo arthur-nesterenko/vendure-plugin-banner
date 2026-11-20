@@ -1,6 +1,6 @@
 # Banner configuration: channel model
 
-Each channel has at most one `BannerConfiguration`: an ordered list of global `Banner`s. The storefront shows the one that wins at request time (see the README for the rules).
+Each channel has at most one `BannerConfiguration`: a list of global `Banner`s. The dashboard shows it as default banners (ordered) and scheduled banners (by start date), saved as one list: defaults first, then scheduled. The storefront shows the one that wins at request time (see the README for the rules).
 
 ## Why not `ChannelAware`
 

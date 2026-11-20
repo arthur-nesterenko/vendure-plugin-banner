@@ -351,26 +351,21 @@ function ConfigurationEditor({
                                     <Trans>Default banner, first in the list.</Trans>
                                 )}
                                 {next?.kind === 'starts' && (
-                                    <>
-                                        {' '}
+                                    <span className="block">
                                         <Trans>
                                             {nextName} starts {nextWhen} ({nextAt}).
                                         </Trans>
-                                    </>
+                                    </span>
                                 )}
                                 {next?.kind === 'ends' &&
                                     (nextName ? (
-                                        <>
-                                            {' '}
-                                            <Trans>
-                                                On {nextAt}, {nextName} is shown.
-                                            </Trans>
-                                        </>
+                                        <span className="block">
+                                            <Trans>After that, {nextName} is shown.</Trans>
+                                        </span>
                                     ) : (
-                                        <>
-                                            {' '}
-                                            <Trans>After {nextAt}, no banner is shown.</Trans>
-                                        </>
+                                        <span className="block">
+                                            <Trans>After that, no banner is shown.</Trans>
+                                        </span>
                                     ))}
                             </CardDescription>
                         </CardHeader>

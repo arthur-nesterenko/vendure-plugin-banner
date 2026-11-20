@@ -47,8 +47,12 @@ msgid "Add Section"
 msgstr "Додати секцію"
 
 #: src/dashboard/components/banner-configuration.tsx
-msgid "After {nextAt}, no banner is shown."
-msgstr "Після {nextAt} банер не показується."
+msgid "After that, {nextName} is shown."
+msgstr "Після цього показуватиметься {nextName}."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "After that, no banner is shown."
+msgstr "Після цього банер не показується."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Backup"
@@ -252,10 +256,6 @@ msgstr "Секцій ще немає. Натисніть \"Додати секц
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Nothing is live on {channelName}"
 msgstr "У каналі {channelName} зараз нічого не показується"
-
-#: src/dashboard/components/banner-configuration.tsx
-msgid "On {nextAt}, {nextName} is shown."
-msgstr "З {nextAt} показуватиметься {nextName}."
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "Product"

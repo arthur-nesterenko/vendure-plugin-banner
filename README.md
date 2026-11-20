@@ -138,11 +138,17 @@ query {
 }
 ```
 
-## Banner order per channel (2.2.0)
+## Banner configuration per channel (2.2.0)
 
 A `Banner` is global. Each channel has **one ordered list** of banners, and the storefront shows the one that wins right now.
 
-Marketers manage it on the **Banners** page, in the **Order by channel** tab (linkable as `/banners?tab=order`; the first tab is the banner list). Pick the channel when the store has several, drag banners into order (keyboard accessible), optionally give a banner a start and end date, and press **Save order**. The live banner is highlighted, and scheduled, upcoming, expired and disabled ones are badged. Overlapping dates are flagged before saving.
+Marketers manage it on the **Banners** page, in the **Banner configuration** tab (linkable as `/banners?tab=configuration`; the first tab is the banner list). Pick the channel when the store has several. The tab shows:
+
+- **Live now**: the banner the storefront shows right now, why (default or scheduled), and what changes next. A red notice appears when nothing is live.
+- **Default banners**: banners without dates. Drag to order them (keyboard accessible). The first enabled one is shown, the others are backups.
+- **Scheduled banners**: banners with a start and end date, listed by start date. They are not draggable, because their windows cannot overlap and so their order does not matter. Overlapping dates are flagged before saving.
+
+Press **Save changes** to apply.
 
 How the winner is chosen (UTC, `startsAt <= now < endsAt`):
 
@@ -151,7 +157,7 @@ How the winner is chosen (UTC, `startsAt <= now < endsAt`):
 3. Otherwise the first banner in the list **without dates** wins. Banners with dates that are not open (future or expired) are skipped.
 4. If nothing qualifies, or the channel has no saved list, `activeBanner` is `null`. There is no global fallback.
 
-To make a banner permanent, drag it to the first place.
+To make a banner permanent, add it as a default banner and drag it to the first place.
 
 Save-time validation gives clear errors: dates must come as a pair with start before end, scheduled windows in one list must not overlap (back-to-back is fine), a banner can be listed once, and channel and banner ids must exist.
 
