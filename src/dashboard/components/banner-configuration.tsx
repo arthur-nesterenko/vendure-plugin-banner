@@ -37,7 +37,18 @@ import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { graphql, type ResultOf } from '@/gql';
 import { InfoHint } from './info-hint';
-import { formatRelative, nextChange, resolveLive, splitItems, type ScheduleItem } from './banner-schedule';
+import {
+    formatRelative,
+    nextChange,
+    nextDay,
+    resolveLive,
+    setLocalDate,
+    setLocalTime,
+    splitItems,
+    splitLocal,
+    timeOptions,
+    type ScheduleItem,
+} from './banner-schedule';
 import { browserTimeZoneLabel } from './time-zone';
 
 const configurationDocument = graphql(`
@@ -89,15 +100,6 @@ const DEFAULT_CHANNEL_CODE = '__default_channel__';
 type Row = { bannerId: string; startsAt: string | null; endsAt: string | null };
 type BannerOption = { id: string; name: string; enabled: boolean; preview?: string | null };
 
-// <input type="datetime-local"> is local time; the API stores UTC ISO strings.
-const toLocalInput = (iso: string | null) =>
-    iso
-        ? new Date(new Date(iso).getTime() - new Date(iso).getTimezoneOffset() * 60000)
-              .toISOString()
-              .slice(0, 16)
-        : '';
-const fromLocalInput = (value: string) => (value ? new Date(value).toISOString() : null);
-
 type Problem = { kind: 'incomplete' | 'order' | 'overlap'; first: string; second?: string };
 
 /** Mirrors the server's save-time rules so the marketer sees problems before pressing Save. */
@@ -142,8 +144,8 @@ export function BannerConfiguration() {
                     <Trans>Banner configuration</Trans>
                     <InfoHint>
                         <Trans>
-                            This configuration decides which banner is active on each channel. Each channel has
-                            its own setup. The banners are shared, so one banner can be used in several
+                            This configuration decides which banner is active on each channel. Each channel
+                            has its own setup. The banners are shared, so one banner can be used in several
                             channels. A channel with no banners shows nothing.
                         </Trans>
                     </InfoHint>
@@ -322,6 +324,7 @@ function ConfigurationEditor({
             </Badge>
         );
 
+    const endsLabel = t`Until (end not included)`;
     const liveName = live && nameOf(live.item.bannerId);
     const nextName =
         next &&
@@ -550,7 +553,7 @@ function ConfigurationEditor({
                                             onChange={v => update(row.bannerId, { startsAt: v })}
                                         />
                                         <DateField
-                                            label={t`Ends`}
+                                            label={endsLabel}
                                             value={row.endsAt}
                                             onChange={v => update(row.bannerId, { endsAt: v })}
                                         />
@@ -569,9 +572,16 @@ function ConfigurationEditor({
                                 label={t`Starts`}
                                 value={toSchedule.startsAt}
                                 onChange={startsAt => setToSchedule(s => ({ ...s, startsAt }))}
+                                onDatePicked={date =>
+                                    // Suggest an end at 00:00 of the next day, unless one is set.
+                                    setToSchedule(s => ({
+                                        ...s,
+                                        endsAt: s.endsAt ?? setLocalDate(null, nextDay(date)),
+                                    }))
+                                }
                             />
                             <DateField
-                                label={t`Ends`}
+                                label={endsLabel}
                                 value={toSchedule.endsAt}
                                 onChange={endsAt => setToSchedule(s => ({ ...s, endsAt }))}
                             />
@@ -638,24 +648,50 @@ function BannerSelect({
     );
 }
 
+/** Date input plus a 30-minute time select. An off-grid saved time stays selectable and is not rounded. */
 function DateField({
     label,
     value,
     onChange,
+    onDatePicked,
 }: {
     label: string;
     value: string | null;
     onChange: (iso: string | null) => void;
+    /** Lets the parent react when a date is chosen, for example to suggest an end. */
+    onDatePicked?: (date: string) => void;
 }) {
+    const { t } = useLingui();
+    const { date, time } = splitLocal(value);
     return (
-        <label className="text-xs">
-            {label}
-            <Input
-                type="datetime-local"
-                value={toLocalInput(value)}
-                onChange={e => onChange(fromLocalInput(e.target.value))}
-            />
-        </label>
+        <div className="text-xs">
+            <span>{label}</span>
+            <div className="flex gap-1">
+                <Input
+                    type="date"
+                    aria-label={t`${label}: date`}
+                    value={date}
+                    onChange={e => {
+                        onChange(setLocalDate(value, e.target.value));
+                        if (e.target.value) onDatePicked?.(e.target.value);
+                    }}
+                />
+                <select
+                    aria-label={t`${label}: time`}
+                    className="h-9 rounded-md border bg-background px-2 text-sm"
+                    value={time}
+                    disabled={!value}
+                    onChange={e => onChange(setLocalTime(value, e.target.value))}
+                >
+                    {!value && <option value="">--:--</option>}
+                    {timeOptions(time).map(o => (
+                        <option key={o} value={o}>
+                            {o}
+                        </option>
+                    ))}
+                </select>
+            </div>
+        </div>
     );
 }
 

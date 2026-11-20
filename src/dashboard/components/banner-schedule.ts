@@ -59,3 +59,53 @@ export function formatRelative(iso: string, now: Date, locale: string): string {
               : ([minutes, 'minute'] as const);
     return new Intl.RelativeTimeFormat(locale, { numeric: 'always' }).format(value, unit);
 }
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** 00:00, 00:30 ... 23:30. The UI offers these only; the server accepts any minute. */
+export const GRID_TIMES = Array.from(
+    { length: 48 },
+    (_, i) => `${pad(Math.floor(i / 2))}:${i % 2 ? '30' : '00'}`,
+);
+
+/** Local date ("YYYY-MM-DD") and time ("HH:MM") of a stored UTC instant. Empty strings for null. */
+export function splitLocal(iso: string | null): { date: string; time: string } {
+    if (!iso) return { date: '', time: '' };
+    const d = new Date(iso);
+    return {
+        date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+        time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    };
+}
+
+/** Grid times, plus the current value when it is off-grid (for example 14:43), so it is never rounded away. */
+export function timeOptions(current: string): string[] {
+    return !current || GRID_TIMES.includes(current) ? GRID_TIMES : [...GRID_TIMES, current].sort();
+}
+
+/**
+ * Sets the local date and keeps the time of day (even an off-grid one, with its seconds).
+ * Without a stored value the time is 00:00. An empty date clears the value.
+ */
+export function setLocalDate(iso: string | null, date: string): string | null {
+    if (!date) return null;
+    const [y, m, d] = date.split('-').map(Number);
+    const result = iso ? new Date(iso) : new Date(y, m - 1, d);
+    result.setFullYear(y, m - 1, d);
+    return result.toISOString();
+}
+
+/** Sets the local time of day ("HH:MM"). Does nothing without a stored value. */
+export function setLocalTime(iso: string | null, time: string): string | null {
+    if (!iso || !time) return iso;
+    const [h, m] = time.split(':').map(Number);
+    const result = new Date(iso);
+    result.setHours(h, m, 0, 0);
+    return result.toISOString();
+}
+
+/** The next calendar day of a "YYYY-MM-DD" date. */
+export function nextDay(date: string): string {
+    const [y, m, d] = date.split('-').map(Number);
+    return splitLocal(new Date(y, m - 1, d + 1).toISOString()).date;
+}

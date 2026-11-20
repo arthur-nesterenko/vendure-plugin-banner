@@ -26,6 +26,14 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: початок має бути раніше за завершення"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "{label}: date"
+msgstr "{label}: дата"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "{label}: time"
+msgstr "{label}: час"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} починається {nextWhen} ({nextAt})."
 
@@ -192,8 +200,8 @@ msgstr "Завершено"
 
 #: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-configuration.tsx
-msgid "Ends"
-msgstr "Закінчується"
+#~ msgid "Ends"
+#~ msgstr "Закінчується"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -340,6 +348,10 @@ msgstr "Невідома помилка"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Unsaved changes. The summary above shows what is live until you save."
 msgstr "Є незбережені зміни. Підсумок угорі показує, що діє зараз, доки ви не збережете."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Until (end not included)"
+msgstr "До (кінець не включено)"
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Untitled Section"

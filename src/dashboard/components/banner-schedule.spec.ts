@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { formatRelative, nextChange, resolveLive, splitItems, type ScheduleItem } from './banner-schedule';
+import {
+    GRID_TIMES,
+    formatRelative,
+    nextChange,
+    nextDay,
+    resolveLive,
+    setLocalDate,
+    setLocalTime,
+    splitItems,
+    splitLocal,
+    timeOptions,
+    type ScheduleItem,
+} from './banner-schedule';
 
 const item = (
     bannerId: string,
@@ -72,5 +84,49 @@ describe('formatRelative', () => {
         expect(formatRelative('2026-11-23T12:00:00Z', now, 'en')).toBe('in 3 days');
         expect(formatRelative('2026-11-20T15:00:00Z', now, 'en')).toBe('in 3 hours');
         expect(formatRelative('2026-11-20T12:30:00Z', now, 'en')).toBe('in 30 minutes');
+    });
+});
+
+// Built from local parts, so these tests pass in any time zone.
+const local = (y: number, mo: number, d: number, h = 0, mi = 0, sec = 0) =>
+    new Date(y, mo - 1, d, h, mi, sec).toISOString();
+
+describe('30-minute time grid', () => {
+    it('has 48 options from 00:00 to 23:30', () => {
+        expect(GRID_TIMES).toHaveLength(48);
+        expect(GRID_TIMES[0]).toBe('00:00');
+        expect(GRID_TIMES[1]).toBe('00:30');
+        expect(GRID_TIMES[47]).toBe('23:30');
+    });
+    it('adds an off-grid value as an extra option, in order', () => {
+        const options = timeOptions('14:43');
+        expect(options).toHaveLength(49);
+        expect(options.indexOf('14:43')).toBe(options.indexOf('14:30') + 1);
+        expect(options).toContain('14:43');
+        expect(timeOptions('14:30')).toHaveLength(48);
+        expect(timeOptions('')).toHaveLength(48);
+    });
+    it('shows the saved off-grid time and does not round it', () => {
+        const saved = local(2026, 11, 20, 14, 43);
+        expect(splitLocal(saved).time).toBe('14:43');
+        // Same date again: the stored value is unchanged.
+        expect(setLocalDate(saved, '2026-11-20')).toBe(saved);
+    });
+    it('keeps an off-grid time (and seconds) when only the date changes', () => {
+        const saved = local(2026, 11, 20, 14, 43, 20);
+        expect(setLocalDate(saved, '2026-11-25')).toBe(local(2026, 11, 25, 14, 43, 20));
+    });
+    it('starts a new value at 00:00 and clears on an empty date', () => {
+        expect(setLocalDate(null, '2026-11-20')).toBe(local(2026, 11, 20));
+        expect(setLocalDate(local(2026, 11, 20, 9), '')).toBeNull();
+    });
+    it('sets the time of day, and ignores it when there is no date yet', () => {
+        expect(setLocalTime(local(2026, 11, 20), '23:30')).toBe(local(2026, 11, 20, 23, 30));
+        expect(setLocalTime(null, '10:00')).toBeNull();
+    });
+    it('finds the next day, also across a month end', () => {
+        expect(nextDay('2026-11-20')).toBe('2026-11-21');
+        expect(nextDay('2026-11-30')).toBe('2026-12-01');
+        expect(setLocalDate(null, nextDay('2026-11-20'))).toBe(local(2026, 11, 21));
     });
 });

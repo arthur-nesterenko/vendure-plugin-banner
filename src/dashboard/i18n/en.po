@@ -26,6 +26,14 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: the start must be before the end"
 
 #: src/dashboard/components/banner-configuration.tsx
+msgid "{label}: date"
+msgstr "{label}: date"
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "{label}: time"
+msgstr "{label}: time"
+
+#: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} starts {nextWhen} ({nextAt})."
 
@@ -192,8 +200,8 @@ msgstr "Ended"
 
 #: src/dashboard/components/banner-configuration.tsx
 #: src/dashboard/components/banner-configuration.tsx
-msgid "Ends"
-msgstr "Ends"
+#~ msgid "Ends"
+#~ msgstr "Ends"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
@@ -340,6 +348,10 @@ msgstr "Unknown error"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Unsaved changes. The summary above shows what is live until you save."
 msgstr "Unsaved changes. The summary above shows what is live until you save."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "Until (end not included)"
+msgstr "Until (end not included)"
 
 #: src/dashboard/components/banner-section/components/header.tsx
 msgid "Untitled Section"
