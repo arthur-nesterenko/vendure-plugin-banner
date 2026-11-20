@@ -1,5 +1,15 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Badge, Button, Input, api, useChannel } from '@vendure/dashboard';
+import {
+    Badge,
+    Button,
+    Input,
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+    api,
+    useChannel,
+} from '@vendure/dashboard';
 import {
     DndContext,
     DragEndEvent,
@@ -22,6 +32,8 @@ import { GripVerticalIcon, TrashIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { graphql, type ResultOf } from '@/gql';
+import { InfoHint } from './info-hint';
+import { browserTimeZoneLabel } from './time-zone';
 
 const configurationDocument = graphql(`
     query GetBannerConfiguration($channelId: ID!) {
@@ -69,6 +81,8 @@ const saveDocument = graphql(`
     }
 `);
 
+const DEFAULT_CHANNEL_CODE = '__default_channel__';
+
 type Row = { bannerId: string; startsAt: string | null; endsAt: string | null };
 type BannerOption = { id: string; name: string; enabled: boolean; preview?: string | null };
 
@@ -81,26 +95,30 @@ const toLocalInput = (iso: string | null) =>
         : '';
 const fromLocalInput = (value: string) => (value ? new Date(value).toISOString() : null);
 
+type Problem = { kind: 'incomplete' | 'order' | 'overlap'; first: string; second?: string };
+
 /** Mirrors the server's save-time rules so the marketer sees problems before pressing Save. */
-function findProblems(rows: Row[], name: (id: string) => string): string[] {
-    const problems: string[] = [];
+function findProblems(rows: Row[], name: (id: string) => string): Problem[] {
+    const problems: Problem[] = [];
     const scheduled: Array<{ row: Row; start: number; end: number }> = [];
     for (const row of rows) {
         if (!row.startsAt !== !row.endsAt) {
-            problems.push(`${name(row.bannerId)}: set both a start and an end date, or neither`);
+            problems.push({ kind: 'incomplete', first: name(row.bannerId) });
         } else if (row.startsAt && row.endsAt) {
             const start = new Date(row.startsAt).getTime();
             const end = new Date(row.endsAt).getTime();
-            if (start >= end) problems.push(`${name(row.bannerId)}: the start must be before the end`);
+            if (start >= end) problems.push({ kind: 'order', first: name(row.bannerId) });
             else scheduled.push({ row, start, end });
         }
     }
     for (let a = 0; a < scheduled.length; a++) {
         for (let b = a + 1; b < scheduled.length; b++) {
             if (scheduled[a].start < scheduled[b].end && scheduled[b].start < scheduled[a].end) {
-                problems.push(
-                    `${name(scheduled[a].row.bannerId)} and ${name(scheduled[b].row.bannerId)} have overlapping dates`,
-                );
+                problems.push({
+                    kind: 'overlap',
+                    first: name(scheduled[a].row.bannerId),
+                    second: name(scheduled[b].row.bannerId),
+                });
             }
         }
     }
@@ -109,39 +127,29 @@ function findProblems(rows: Row[], name: (id: string) => string): string[] {
 
 export function BannerChannelOrder() {
     const { t } = useLingui();
+    const channelLabel = (code: string) => (code === DEFAULT_CHANNEL_CODE ? t`Default channel` : code);
     const { channels, activeChannel } = useChannel();
     const [selected, setSelected] = useState<string | undefined>(undefined);
     const current = channels.find(c => c.id === selected) ?? activeChannel ?? channels[0];
 
     return (
         <section aria-labelledby="banner-order-title" className="space-y-4">
-            <div>
-                <h2 id="banner-order-title" className="text-lg font-semibold">
+            <div className="space-y-1">
+                <h2 id="banner-order-title" className="flex items-center gap-1 text-lg font-semibold">
                     <Trans>Homepage banner order</Trans>
+                    <InfoHint>
+                        <Trans>
+                            Each channel has its own list. The banners themselves are shared, so the same
+                            banner can be in several lists. A channel without a saved list shows no banner.
+                        </Trans>
+                    </InfoHint>
                 </h2>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                    <li>
-                        <Trans>The first banner in the list is the default one.</Trans>
-                    </li>
-                    <li>
-                        <Trans>
-                            A banner with start and end dates replaces the default only between those dates,
-                            then the default returns.
-                        </Trans>
-                    </li>
-                    <li>
-                        <Trans>To make a banner permanent, drag it to the first place.</Trans>
-                    </li>
-                    <li>
-                        <Trans>The higher a banner sits in the list, the sooner it is shown.</Trans>
-                    </li>
-                    <li>
-                        <Trans>
-                            Disabling a banner in the list below removes it from the rotation. A channel
-                            without a list shows no banner.
-                        </Trans>
-                    </li>
-                </ul>
+                <p className="text-sm text-muted-foreground">
+                    <Trans>
+                        The storefront shows the first active banner in this list; a scheduled banner replaces
+                        it while its dates are open.
+                    </Trans>
+                </p>
             </div>
             {channels.length > 1 ? (
                 <div role="tablist" aria-label={t`Channel`} className="flex flex-wrap gap-2">
@@ -155,14 +163,14 @@ export function BannerChannelOrder() {
                             variant={channel.id === current?.id ? 'default' : 'outline'}
                             onClick={() => setSelected(channel.id)}
                         >
-                            {channel.code}
+                            {channelLabel(channel.code)}
                         </Button>
                     ))}
                 </div>
             ) : (
                 current && (
                     <p className="text-sm">
-                        <Trans>Channel</Trans>: <strong>{current.code}</strong>
+                        <Trans>Channel</Trans>: <strong>{channelLabel(current.code)}</strong>
                     </p>
                 )
             )}
@@ -222,8 +230,15 @@ function ConfigurationEditor({
     const bannerById = new Map(banners.map(b => [b.id, b]));
     const nameOf = (id: string) => bannerById.get(id)?.name ?? id;
 
+    const timeZone = browserTimeZoneLabel();
     const dirty = JSON.stringify(rows) !== JSON.stringify(initial);
-    const problems = findProblems(rows, nameOf);
+    const problems = findProblems(rows, nameOf).map(({ kind, first, second = '' }) =>
+        kind === 'incomplete'
+            ? t`${first}: set both a start and an end date, or neither`
+            : kind === 'order'
+              ? t`${first}: the start must be before the end`
+              : t`${first} and ${second} have overlapping dates`,
+    );
     const available = banners.filter(b => !rows.some(r => r.bannerId === b.id));
 
     const sensors = useSensors(
@@ -266,147 +281,179 @@ function ConfigurationEditor({
         SCHEDULED_OVERRIDE_ACTIVE: t`Live now (scheduled)`,
         UPCOMING: t`Upcoming`,
         EXPIRED: t`Expired`,
-        QUEUED_FALLBACK: t`Queued`,
+        QUEUED_FALLBACK: t`Next in line`,
         BANNER_DISABLED: t`Banner disabled`,
     };
+    const statusHelp: Record<string, string> = {
+        ACTIVE: t`Shown on the storefront right now.`,
+        SCHEDULED_OVERRIDE_ACTIVE: t`Shown right now because its dates are open. The first banner returns after the end date.`,
+        UPCOMING: t`Not shown yet. It replaces the first banner from its start date.`,
+        EXPIRED: t`Its end date has passed, so it is no longer shown. Remove it or set new dates.`,
+        QUEUED_FALLBACK: t`Not shown right now. It becomes the live banner if the ones before it end or are switched off.`,
+        BANNER_DISABLED: t`Switched off on the Banners tab, so it is skipped here until you enable it.`,
+    };
+    const withHelp = (key: string, variant: 'default' | 'secondary' | 'outline') => (
+        <Tooltip>
+            <TooltipTrigger render={<Badge tabIndex={0} variant={variant} />}>
+                {statusLabel[key]}
+            </TooltipTrigger>
+            <TooltipContent className="max-w-64">{statusHelp[key]}</TooltipContent>
+        </Tooltip>
+    );
 
     return (
-        <div className="space-y-3">
-            {rows.length === 0 && (
-                <p className="text-sm text-muted-foreground">
-                    <Trans>No banners yet. Add one below. Until then this channel shows no banner.</Trans>
+        <TooltipProvider>
+            <div className="space-y-3">
+                <p className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <Trans>Optional dates use your browser's time zone: {timeZone}.</Trans>
+                    <InfoHint>
+                        <Trans>
+                            Set both a start and an end date to schedule a banner, or leave both empty. Dates
+                            are saved as exact moments, so the storefront switches at the same instant
+                            everywhere; an admin in another time zone sees the same dates in their own local
+                            time.
+                        </Trans>
+                    </InfoHint>
                 </p>
-            )}
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-                <SortableContext items={rows.map(r => r.bannerId)} strategy={verticalListSortingStrategy}>
-                    <ol className="space-y-2">
-                        {rows.map(row => {
-                            const banner = bannerById.get(row.bannerId);
-                            const status = dirty ? undefined : statusByBanner.get(row.bannerId);
-                            return (
-                                <SortableRow
-                                    key={row.bannerId}
-                                    id={row.bannerId}
-                                    live={!dirty && row.bannerId === activeBannerId}
-                                >
-                                    {banner?.preview ? (
-                                        <img
-                                            src={`${banner.preview}?preset=tiny`}
-                                            alt=""
-                                            className="h-10 w-16 rounded object-cover"
-                                        />
-                                    ) : (
-                                        <div className="h-10 w-16 rounded bg-muted" aria-hidden />
-                                    )}
-                                    <div className="min-w-32 flex-1">
-                                        <div className="font-medium">{nameOf(row.bannerId)}</div>
-                                        {banner && !banner.enabled && (
-                                            <Badge variant="secondary">{statusLabel.BANNER_DISABLED}</Badge>
-                                        )}
-                                        {status && status !== 'BANNER_DISABLED' && (
-                                            <Badge
-                                                variant={
-                                                    status === 'ACTIVE' ||
-                                                    status === 'SCHEDULED_OVERRIDE_ACTIVE'
-                                                        ? 'default'
-                                                        : 'outline'
-                                                }
-                                            >
-                                                {statusLabel[status]}
-                                            </Badge>
-                                        )}
-                                    </div>
-                                    <label className="text-xs">
-                                        <Trans>Starts</Trans>
-                                        <Input
-                                            type="datetime-local"
-                                            value={toLocalInput(row.startsAt)}
-                                            onChange={e =>
-                                                update(row.bannerId, {
-                                                    startsAt: fromLocalInput(e.target.value),
-                                                })
-                                            }
-                                        />
-                                    </label>
-                                    <label className="text-xs">
-                                        <Trans>Ends</Trans>
-                                        <Input
-                                            type="datetime-local"
-                                            value={toLocalInput(row.endsAt)}
-                                            onChange={e =>
-                                                update(row.bannerId, {
-                                                    endsAt: fromLocalInput(e.target.value),
-                                                })
-                                            }
-                                        />
-                                    </label>
-                                    <Button
-                                        type="button"
-                                        size="icon"
-                                        variant="ghost"
-                                        aria-label={t`Remove from list`}
-                                        onClick={() =>
-                                            setRows(current =>
-                                                current.filter(r => r.bannerId !== row.bannerId),
-                                            )
-                                        }
+                {rows.length === 0 && (
+                    <p className="text-sm text-muted-foreground">
+                        <Trans>
+                            No banners in this channel's list yet. Until you add one and save, the storefront
+                            shows no banner for this channel.
+                        </Trans>
+                    </p>
+                )}
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+                    <SortableContext items={rows.map(r => r.bannerId)} strategy={verticalListSortingStrategy}>
+                        <ol className="space-y-2">
+                            {rows.map(row => {
+                                const banner = bannerById.get(row.bannerId);
+                                const status = dirty ? undefined : statusByBanner.get(row.bannerId);
+                                return (
+                                    <SortableRow
+                                        key={row.bannerId}
+                                        id={row.bannerId}
+                                        live={!dirty && row.bannerId === activeBannerId}
                                     >
-                                        <TrashIcon className="h-4 w-4" />
-                                    </Button>
-                                </SortableRow>
-                            );
-                        })}
-                    </ol>
-                </SortableContext>
-            </DndContext>
+                                        {banner?.preview ? (
+                                            <img
+                                                src={`${banner.preview}?preset=tiny`}
+                                                alt=""
+                                                className="h-10 w-16 rounded object-cover"
+                                            />
+                                        ) : (
+                                            <div className="h-10 w-16 rounded bg-muted" aria-hidden />
+                                        )}
+                                        <div className="min-w-32 flex-1">
+                                            <div className="font-medium">{nameOf(row.bannerId)}</div>
+                                            {banner &&
+                                                !banner.enabled &&
+                                                withHelp('BANNER_DISABLED', 'secondary')}
+                                            {status &&
+                                                status !== 'BANNER_DISABLED' &&
+                                                withHelp(
+                                                    status,
+                                                    status === 'ACTIVE' ||
+                                                        status === 'SCHEDULED_OVERRIDE_ACTIVE'
+                                                        ? 'default'
+                                                        : 'outline',
+                                                )}
+                                        </div>
+                                        <label className="text-xs">
+                                            <Trans>Starts</Trans>
+                                            <Input
+                                                type="datetime-local"
+                                                value={toLocalInput(row.startsAt)}
+                                                onChange={e =>
+                                                    update(row.bannerId, {
+                                                        startsAt: fromLocalInput(e.target.value),
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                        <label className="text-xs">
+                                            <Trans>Ends</Trans>
+                                            <Input
+                                                type="datetime-local"
+                                                value={toLocalInput(row.endsAt)}
+                                                onChange={e =>
+                                                    update(row.bannerId, {
+                                                        endsAt: fromLocalInput(e.target.value),
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                        <Button
+                                            type="button"
+                                            size="icon"
+                                            variant="ghost"
+                                            aria-label={t`Remove from list`}
+                                            onClick={() =>
+                                                setRows(current =>
+                                                    current.filter(r => r.bannerId !== row.bannerId),
+                                                )
+                                            }
+                                        >
+                                            <TrashIcon className="h-4 w-4" />
+                                        </Button>
+                                    </SortableRow>
+                                );
+                            })}
+                        </ol>
+                    </SortableContext>
+                </DndContext>
 
-            {dirty && (
-                <p className="text-sm text-muted-foreground">
-                    <Trans>Save to see which banner will be live.</Trans>
-                </p>
-            )}
-            {problems.length > 0 && (
-                <ul role="alert" className="list-disc pl-5 text-sm text-destructive">
-                    {problems.map(p => (
-                        <li key={p}>{p}</li>
-                    ))}
-                </ul>
-            )}
+                {dirty && (
+                    <p className="text-sm text-muted-foreground">
+                        <Trans>Unsaved changes. Save to see which banner will be live.</Trans>
+                    </p>
+                )}
+                {problems.length > 0 && (
+                    <ul role="alert" className="list-disc pl-5 text-sm text-destructive">
+                        {problems.map(p => (
+                            <li key={p}>{p}</li>
+                        ))}
+                    </ul>
+                )}
 
-            <div className="flex flex-wrap items-center gap-2">
-                <select
-                    aria-label={t`Banner to add`}
-                    className="h-9 rounded-md border bg-background px-2 text-sm"
-                    value={toAdd}
-                    onChange={e => setToAdd(e.target.value)}
-                >
-                    <option value="">{t`Choose a banner`}</option>
-                    {available.map(b => (
-                        <option key={b.id} value={b.id}>
-                            {b.name}
-                        </option>
-                    ))}
-                </select>
-                <Button
-                    type="button"
-                    variant="outline"
-                    disabled={!toAdd}
-                    onClick={() => {
-                        setRows(current => [...current, { bannerId: toAdd, startsAt: null, endsAt: null }]);
-                        setToAdd('');
-                    }}
-                >
-                    <Trans>Add banner</Trans>
-                </Button>
-                <Button
-                    type="button"
-                    disabled={!dirty || problems.length > 0 || save.isPending}
-                    onClick={() => save.mutate()}
-                >
-                    <Trans>Save order</Trans>
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                    <select
+                        aria-label={t`Banner to add`}
+                        className="h-9 rounded-md border bg-background px-2 text-sm"
+                        value={toAdd}
+                        onChange={e => setToAdd(e.target.value)}
+                    >
+                        <option value="">{t`Choose a banner`}</option>
+                        {available.map(b => (
+                            <option key={b.id} value={b.id}>
+                                {b.name}
+                            </option>
+                        ))}
+                    </select>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        disabled={!toAdd}
+                        onClick={() => {
+                            setRows(current => [
+                                ...current,
+                                { bannerId: toAdd, startsAt: null, endsAt: null },
+                            ]);
+                            setToAdd('');
+                        }}
+                    >
+                        <Trans>Add banner</Trans>
+                    </Button>
+                    <Button
+                        type="button"
+                        disabled={!dirty || problems.length > 0 || save.isPending}
+                        onClick={() => save.mutate()}
+                    >
+                        <Trans>Save order</Trans>
+                    </Button>
+                </div>
             </div>
-        </div>
+        </TooltipProvider>
     );
 }
 
