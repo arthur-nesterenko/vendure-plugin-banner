@@ -398,6 +398,7 @@ function ConfigurationEditor({
                                     type="button"
                                     size="sm"
                                     variant="outline"
+                                    className="border-amber-500 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-500/60 dark:bg-amber-500/10 dark:text-amber-200 dark:hover:bg-amber-500/20"
                                     disabled={copyFrom.isPending}
                                     onClick={() => copyFrom.mutate(c)}
                                 >

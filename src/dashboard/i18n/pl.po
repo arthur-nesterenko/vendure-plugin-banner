@@ -42,10 +42,6 @@ msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} startuje {nextWhen} ({nextAt})."
 
 #: src/dashboard/components/banner-configuration.tsx
-#~ msgid "{skipped} banners were skipped because they no longer exist."
-#~ msgstr ""
-
-#: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
 msgstr "<0>{nextName}</0> zaczyna się {nextWhen} ({nextAt})."
 
@@ -64,10 +60,6 @@ msgstr "Dodaj zaplanowany baner"
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Dodaj sekcję"
-
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "After that, {nextName} is shown."
-#~ msgstr "Potem wyświetlany będzie {nextName}."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "After that, <0>{nextName}</0> is shown."
@@ -148,10 +140,6 @@ msgstr "Wybierz, który baner sklep pokazuje w każdym kanale."
 msgid "Collection"
 msgstr "Kolekcja"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
-#~ msgstr ""
-
 #. placeholder {0}: channelLabel(c.code)
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Copy from {0}"
@@ -219,10 +207,6 @@ msgstr "Przeciągnij, aby zmienić kolejność. Naciśnij spację, a potem strza
 msgid "e.g. Shop Now"
 msgstr "np. Kup teraz"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
-#~ msgstr "Każdy kanał ma własną konfigurację. Banery są wspólne, więc jeden baner może być użyty w kilku kanałach. Kanał bez banerów nic nie pokazuje."
-
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
@@ -231,11 +215,6 @@ msgstr "Włączony"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Ended"
 msgstr "Zakończony"
-
-#: src/dashboard/components/banner-configuration.tsx
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Ends"
-#~ msgstr "Kończy się"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"

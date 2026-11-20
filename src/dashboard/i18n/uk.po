@@ -42,10 +42,6 @@ msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} починається {nextWhen} ({nextAt})."
 
 #: src/dashboard/components/banner-configuration.tsx
-#~ msgid "{skipped} banners were skipped because they no longer exist."
-#~ msgstr ""
-
-#: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
 msgstr "<0>{nextName}</0> починається {nextWhen} ({nextAt})."
 
@@ -64,10 +60,6 @@ msgstr "Додати банер за розкладом"
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Додати секцію"
-
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "After that, {nextName} is shown."
-#~ msgstr "Після цього показуватиметься {nextName}."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "After that, <0>{nextName}</0> is shown."
@@ -148,10 +140,6 @@ msgstr "Оберіть, який банер показує ваша вітрин
 msgid "Collection"
 msgstr "Колекція"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
-#~ msgstr ""
-
 #. placeholder {0}: channelLabel(c.code)
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Copy from {0}"
@@ -219,10 +207,6 @@ msgstr "Перетягніть, щоб змінити порядок. Натис
 msgid "e.g. Shop Now"
 msgstr "напр. Купити зараз"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
-#~ msgstr "Кожен канал має власні налаштування. Банери спільні, тож один банер можна використати в кількох каналах. Канал без банерів нічого не показує."
-
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
@@ -231,11 +215,6 @@ msgstr "Увімкнено"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Ended"
 msgstr "Завершено"
-
-#: src/dashboard/components/banner-configuration.tsx
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Ends"
-#~ msgstr "Закінчується"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"

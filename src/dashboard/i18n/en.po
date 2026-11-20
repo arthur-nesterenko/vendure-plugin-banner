@@ -42,10 +42,6 @@ msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} starts {nextWhen} ({nextAt})."
 
 #: src/dashboard/components/banner-configuration.tsx
-#~ msgid "{skipped} banners were skipped because they no longer exist."
-#~ msgstr "{skipped} banners were skipped because they no longer exist."
-
-#: src/dashboard/components/banner-configuration.tsx
 msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
 msgstr "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
 
@@ -64,10 +60,6 @@ msgstr "Add scheduled banner"
 #: src/dashboard/components/banner-detail/banner-sections-manager.tsx
 msgid "Add Section"
 msgstr "Add Section"
-
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "After that, {nextName} is shown."
-#~ msgstr "After that, {nextName} is shown."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "After that, <0>{nextName}</0> is shown."
@@ -148,10 +140,6 @@ msgstr "Choose which banner your storefront shows in each channel."
 msgid "Collection"
 msgstr "Collection"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Copied {count} banners from {from}. Press Save to keep them."
-#~ msgstr "Copied {count} banners from {from}. Press Save to keep them."
-
 #. placeholder {0}: channelLabel(c.code)
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Copy from {0}"
@@ -219,10 +207,6 @@ msgstr "Drag to reorder. Press space, then use the arrow keys."
 msgid "e.g. Shop Now"
 msgstr "e.g. Shop Now"
 
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
-#~ msgstr "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
-
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
 msgid "Enabled"
@@ -231,11 +215,6 @@ msgstr "Enabled"
 #: src/dashboard/components/banner-configuration.tsx
 msgid "Ended"
 msgstr "Ended"
-
-#: src/dashboard/components/banner-configuration.tsx
-#: src/dashboard/components/banner-configuration.tsx
-#~ msgid "Ends"
-#~ msgstr "Ends"
 
 #: src/dashboard/components/banner-section/components/link-selector.tsx
 msgid "External Link"
