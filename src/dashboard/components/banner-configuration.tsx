@@ -797,7 +797,14 @@ function DateField({
 function RemoveButton({ onClick }: { onClick: () => void }) {
     const { t } = useLingui();
     return (
-        <Button type="button" size="icon" variant="ghost" aria-label={t`Remove from list`} onClick={onClick}>
+        <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+            aria-label={t`Remove from list`}
+            onClick={onClick}
+        >
             <TrashIcon className="h-4 w-4" />
         </Button>
     );
