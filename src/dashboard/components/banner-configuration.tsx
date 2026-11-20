@@ -136,14 +136,15 @@ export function BannerConfiguration() {
     const current = channels.find(c => c.id === selected) ?? activeChannel ?? channels[0];
 
     return (
-        <section aria-labelledby="banner-configuration-title" className="space-y-4">
+        <section aria-labelledby="banner-configuration-title" className="space-y-6">
             <div className="space-y-1">
                 <h2 id="banner-configuration-title" className="flex items-center gap-1 text-lg font-semibold">
                     <Trans>Banner configuration</Trans>
                     <InfoHint>
                         <Trans>
-                            Each channel has its own setup. The banners are shared, so one banner can be used
-                            in several channels. A channel with no banners shows nothing.
+                            This configuration decides which banner is active on each channel. Each channel has
+                            its own setup. The banners are shared, so one banner can be used in several
+                            channels. A channel with no banners shows nothing.
                         </Trans>
                     </InfoHint>
                 </h2>
@@ -331,7 +332,7 @@ function ConfigurationEditor({
 
     return (
         <>
-            <div className="space-y-4">
+            <div className="space-y-6">
                 {live ? (
                     <Card>
                         <CardHeader>
@@ -350,25 +351,25 @@ function ConfigurationEditor({
                                 ) : (
                                     <Trans>Default banner, first in the list.</Trans>
                                 )}
-                                {next?.kind === 'starts' && (
-                                    <span className="block">
-                                        <Trans>
-                                            {nextName} starts {nextWhen} ({nextAt}).
-                                        </Trans>
-                                    </span>
-                                )}
-                                {next?.kind === 'ends' &&
-                                    (nextName ? (
-                                        <span className="block">
-                                            <Trans>After that, {nextName} is shown.</Trans>
-                                        </span>
-                                    ) : (
-                                        <span className="block">
-                                            <Trans>After that, no banner is shown.</Trans>
-                                        </span>
-                                    ))}
                             </CardDescription>
                         </CardHeader>
+                        {next && (
+                            <CardContent>
+                                <div className="rounded-md border-l-4 border-primary bg-muted px-3 py-2 text-sm">
+                                    {next.kind === 'starts' ? (
+                                        <Trans>
+                                            <b>{nextName}</b> starts {nextWhen} ({nextAt}).
+                                        </Trans>
+                                    ) : nextName ? (
+                                        <Trans>
+                                            After that, <b>{nextName}</b> is shown.
+                                        </Trans>
+                                    ) : (
+                                        <Trans>After that, no banner is shown.</Trans>
+                                    )}
+                                </div>
+                            </CardContent>
+                        )}
                     </Card>
                 ) : (
                     <Alert variant="destructive">

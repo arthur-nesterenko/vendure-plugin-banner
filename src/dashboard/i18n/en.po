@@ -26,9 +26,12 @@ msgid "{first}: the start must be before the end"
 msgstr "{first}: the start must be before the end"
 
 #: src/dashboard/components/banner-configuration.tsx
-#: src/dashboard/components/banner-configuration.tsx
 msgid "{nextName} starts {nextWhen} ({nextAt})."
 msgstr "{nextName} starts {nextWhen} ({nextAt})."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
+msgstr "<0>{nextName}</0> starts {nextWhen} ({nextAt})."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "A scheduled banner replaces the default banner between its start and end dates. Times use your browser's time zone: {timeZone}."
@@ -47,8 +50,12 @@ msgid "Add Section"
 msgstr "Add Section"
 
 #: src/dashboard/components/banner-configuration.tsx
-msgid "After that, {nextName} is shown."
-msgstr "After that, {nextName} is shown."
+#~ msgid "After that, {nextName} is shown."
+#~ msgstr "After that, {nextName} is shown."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "After that, <0>{nextName}</0> is shown."
+msgstr "After that, <0>{nextName}</0> is shown."
 
 #: src/dashboard/components/banner-configuration.tsx
 msgid "After that, no banner is shown."
@@ -171,8 +178,8 @@ msgid "e.g. Shop Now"
 msgstr "e.g. Shop Now"
 
 #: src/dashboard/components/banner-configuration.tsx
-msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
-msgstr "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+#~ msgid "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+#~ msgstr "Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
 
 #: src/dashboard/components/banner-detail/banner-detail.tsx
 #: src/dashboard/components/banner-list.tsx
@@ -317,6 +324,10 @@ msgstr "The first enabled banner is shown. The others are backups. Drag to chang
 #: src/dashboard/components/banner-configuration.tsx
 msgid "The storefront shows no banner. Add an enabled default banner to fix this."
 msgstr "The storefront shows no banner. Add an enabled default banner to fix this."
+
+#: src/dashboard/components/banner-configuration.tsx
+msgid "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
+msgstr "This configuration decides which banner is active on each channel. Each channel has its own setup. The banners are shared, so one banner can be used in several channels. A channel with no banners shows nothing."
 
 #: src/dashboard/components/banner-section/components/content-fields.tsx
 msgid "Title"
