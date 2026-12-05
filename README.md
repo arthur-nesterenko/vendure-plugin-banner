@@ -138,6 +138,50 @@ query {
 }
 ```
 
+## Banner configuration per channel (2.2.0)
+
+A `Banner` is global. Each channel has **one ordered list** of banners, and the storefront shows the one that wins right now.
+
+Marketers manage it on the **Banners** page, in the **Banner configuration** tab (linkable as `/banners?tab=configuration`; the first tab is the banner list). Pick the channel when the store has several. The tab shows:
+
+- **Live now**: the banner the storefront shows right now, why (default or scheduled), and what changes next. A red notice appears when nothing is live.
+- **Default banners**: banners without dates. Drag to order them (keyboard accessible). The first enabled one is shown, the others are backups.
+- **Scheduled banners**: banners with a start and end date, listed by start date. They are not draggable, because their windows cannot overlap and so their order does not matter. Overlapping dates are flagged before saving.
+
+Press **Save changes** to apply.
+
+How the winner is chosen (UTC, `startsAt <= now < endsAt`):
+
+1. Only banners that are **enabled** are candidates. Disabling a banner removes it from the rotation.
+2. A banner whose dates are open right now **overrides** the order (for example Black Friday placed second, with dates).
+3. Otherwise the first banner in the list **without dates** wins. Banners with dates that are not open (future or expired) are skipped.
+4. If nothing qualifies, or the channel has no saved list, `activeBanner` is `null`. There is no global fallback.
+
+To make a banner permanent, add it as a default banner and drag it to the first place.
+
+Save-time validation gives clear errors: dates must come as a pair with start before end, scheduled windows in one list must not overlap (back-to-back is fine), a banner can be listed once, and channel and banner ids must exist.
+
+```graphql
+# Shop API (current channel from the vendure-token header)
+query {
+    activeBanner {
+        id
+        name
+        sections { title description callToAction }
+    }
+}
+
+# Admin API
+query { bannerConfiguration(channelId: "1") { activeItemId items { id status banner { name } startsAt endsAt } } }
+mutation {
+    saveBannerConfiguration(input: { channelId: "1", items: [{ bannerId: "1" }, { bannerId: "2", startsAt: "2026-11-27T00:00:00Z", endsAt: "2026-11-30T00:00:00Z" }] }) { id }
+}
+```
+
+`status` is one of `ACTIVE`, `SCHEDULED_OVERRIDE_ACTIVE`, `UPCOMING`, `EXPIRED`, `QUEUED_FALLBACK`, `BANNER_DISABLED`. It is computed on the server by the same function the storefront uses, so the dashboard and the shop never disagree. `banner(id)` and `bannerByName(name)` are unchanged. Saving publishes a `BannerConfigurationEvent` and uses the existing `Banner` permissions.
+
+Upgrading needs a database migration (two new tables): see [docs/migration-2.2.0.md](docs/migration-2.2.0.md). For why the configuration is not `ChannelAware`, see [docs/banner-configuration-channels.md](docs/banner-configuration-channels.md).
+
 ## Events
 
 The plugin publishes a `BannerEvent` on Vendure's `EventBus` whenever a banner is created, updated, or deleted. Subscribe to it for cache invalidation, audit logs, or any other side effect that needs to react to banner changes.

@@ -5,6 +5,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import { graphql } from '@/gql';
 import { bannerFragment } from '../types/fragments';
+import { BannerConfigurationPage } from './banner-configuration-page';
+import { CONFIGURATION_TAB } from './banner-tabs';
 
 const getBannersDocument = graphql(
     `
@@ -37,8 +39,18 @@ export const bannerList: DashboardRouteDefinition = {
     loader: () => ({
         breadcrumb: 'Banners',
     }),
-    component: route => <BannerListPage route={route} />,
+    // Keep the list's own params (page, sort, filters) and normalise `tab`.
+    validateSearch: (search: Record<string, unknown>) => ({
+        ...search,
+        tab: search.tab === CONFIGURATION_TAB ? CONFIGURATION_TAB : undefined,
+    }),
+    component: route => <BannersRoute route={route} />,
 };
+
+function BannersRoute({ route }: { route: any }) {
+    const { tab } = route.useSearch();
+    return tab === CONFIGURATION_TAB ? <BannerConfigurationPage /> : <BannerListPage route={route} />;
+}
 
 function BannerListPage({ route }: { route: any }) {
     const { t } = useLingui();
@@ -84,10 +96,8 @@ function BannerListPage({ route }: { route: any }) {
         >
             <ActionBarItem itemId="create-banner">
                 <Button
-                className="cursor-pointer"
-                    onClick={() =>
-                        navigate({ to: '/banners/$id', params: { id: 'new' } } as any)
-                    }
+                    className="cursor-pointer"
+                    onClick={() => navigate({ to: '/banners/$id', params: { id: 'new' } } as any)}
                 >
                     <PlusIcon className="mr-2 h-4 w-4" />
                     <Trans>Create Banner</Trans>

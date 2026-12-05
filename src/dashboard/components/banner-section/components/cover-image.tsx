@@ -41,7 +41,13 @@ export function CoverImage({ selectedAsset, error, onAssetSelected, onAssetRemov
                             >
                                 <Trans>Change</Trans>
                             </Button>
-                            <Button type="button" variant="outline" size="sm" onClick={onAssetRemoved} className="cursor-pointer">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={onAssetRemoved}
+                                className="cursor-pointer"
+                            >
                                 <XIcon className="h-3 w-3" />
                             </Button>
                         </div>
