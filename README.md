@@ -17,10 +17,10 @@ _Multi-section editor with translatable content, link picker, and drag-and-drop 
 
 ## Version Compatibility
 
-| Plugin version | Vendure version | Admin UI | Status |
-|---|---|---|---|
-| **2.x** (current) | 3.x | React Dashboard | Active development |
-| [**1.x**](https://github.com/arthur-nesterenko/vendure-plugin-banner/tree/v1) | 2.x – 3.x | Angular (`compileUiExtensions`) | Maintenance only |
+| Plugin version                                                                | Vendure version | Admin UI                        | Status             |
+| ----------------------------------------------------------------------------- | --------------- | ------------------------------- | ------------------ |
+| **2.x** (current)                                                             | 3.x             | React Dashboard                 | Active development |
+| [**1.x**](https://github.com/arthur-nesterenko/vendure-plugin-banner/tree/v1) | 2.x – 3.x       | Angular (`compileUiExtensions`) | Maintenance only   |
 
 > **Important:** v2 completely removes Angular UI support. If your project relies on the Angular-based admin UI or `compileUiExtensions`, use the [`v1` branch](https://github.com/arthur-nesterenko/vendure-plugin-banner/tree/v1) and install with `npm install vendure-banner-plugin@^1.0.0`.
 
@@ -167,14 +167,41 @@ query {
     activeBanner {
         id
         name
-        sections { title description callToAction }
+        sections {
+            title
+            description
+            callToAction
+        }
     }
 }
 
 # Admin API
-query { bannerConfiguration(channelId: "1") { activeItemId items { id status banner { name } startsAt endsAt } } }
+query {
+    bannerConfiguration(channelId: "1") {
+        activeItemId
+        items {
+            id
+            status
+            banner {
+                name
+            }
+            startsAt
+            endsAt
+        }
+    }
+}
 mutation {
-    saveBannerConfiguration(input: { channelId: "1", items: [{ bannerId: "1" }, { bannerId: "2", startsAt: "2026-11-27T00:00:00Z", endsAt: "2026-11-30T00:00:00Z" }] }) { id }
+    saveBannerConfiguration(
+        input: {
+            channelId: "1"
+            items: [
+                { bannerId: "1" }
+                { bannerId: "2", startsAt: "2026-11-27T00:00:00Z", endsAt: "2026-11-30T00:00:00Z" }
+            ]
+        }
+    ) {
+        id
+    }
 }
 ```
 
@@ -218,18 +245,32 @@ Every `BannerSection` carries one translation row per language for `title`, `des
 
 ```graphql
 mutation {
-    createBanner(input: {
-        name: "homepage-hero"
-        enabled: true
-        sections: [{
-            assetId: "1"
-            position: 1
-            translations: [
-                { languageCode: en, title: "Summer Sale", description: "Up to 50% off", callToAction: "Shop now" }
-                { languageCode: de, title: "Sommer-Sale", description: "Bis zu 50% Rabatt", callToAction: "Jetzt einkaufen" }
+    createBanner(
+        input: {
+            name: "homepage-hero"
+            enabled: true
+            sections: [
+                {
+                    assetId: "1"
+                    position: 1
+                    translations: [
+                        {
+                            languageCode: en
+                            title: "Summer Sale"
+                            description: "Up to 50% off"
+                            callToAction: "Shop now"
+                        }
+                        {
+                            languageCode: de
+                            title: "Sommer-Sale"
+                            description: "Bis zu 50% Rabatt"
+                            callToAction: "Jetzt einkaufen"
+                        }
+                    ]
+                }
             ]
-        }]
-    }) {
+        }
+    ) {
         id
     }
 }
@@ -263,14 +304,14 @@ v2 is a major update that replaces the Angular admin UI with a native React-base
 
 ### What changed
 
-| | v1 | v2 |
-|---|---|---|
-| **Admin UI** | Angular with `compileUiExtensions` | React Dashboard (auto-registered) |
-| **UI setup** | Manual `AdminUiPlugin` configuration | Zero-config — just add `BannerPlugin` |
-| **Vendure** | 2.x – 3.x | 3.x only |
-| **i18n format** | JSON translation files | Lingui `.po` files |
-| **Languages** | English, Ukrainian | English, Ukrainian, Polish |
-| **Node.js** | >=18 | >=22 |
+|                 | v1                                   | v2                                    |
+| --------------- | ------------------------------------ | ------------------------------------- |
+| **Admin UI**    | Angular with `compileUiExtensions`   | React Dashboard (auto-registered)     |
+| **UI setup**    | Manual `AdminUiPlugin` configuration | Zero-config — just add `BannerPlugin` |
+| **Vendure**     | 2.x – 3.x                            | 3.x only                              |
+| **i18n format** | JSON translation files               | Lingui `.po` files                    |
+| **Languages**   | English, Ukrainian                   | English, Ukrainian, Polish            |
+| **Node.js**     | >=18                                 | >=22                                  |
 
 ### Step-by-step migration
 

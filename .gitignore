@@ -34,3 +34,4 @@ tmp
 typings
 admin-ui/
 static
+.vendure/
