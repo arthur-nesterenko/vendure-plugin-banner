@@ -17,10 +17,10 @@ Vendure plugin that adds dynamic promotional banners with translatable, multi-se
 
 Vitest with two projects, configured in `vitest.config.ts`:
 
-| Project | Pattern | Environment |
-|---|---|---|
-| `unit` | `src/dashboard/**/*.spec.{ts,tsx}` | jsdom + React Testing Library |
-| `e2e`  | `e2e/**/*.e2e.spec.ts`            | real Vendure test server (sqljs) |
+| Project | Pattern                            | Environment                      |
+| ------- | ---------------------------------- | -------------------------------- |
+| `unit`  | `src/dashboard/**/*.spec.{ts,tsx}` | jsdom + React Testing Library    |
+| `e2e`   | `e2e/**/*.e2e.spec.ts`             | real Vendure test server (sqljs) |
 
 ```bash
 npm test                  # both projects
@@ -36,7 +36,7 @@ E2e tests seed from `e2e/fixtures/` and cache compiled data under `e2e/__data__/
 
 ## Architecture — the non-obvious bits
 
-- **Two-sided build.** The backend (`src/`) is compiled to `dist/` by `tsc`. The dashboard (`src/dashboard/`) is **shipped as TypeScript source** — `scripts/copy-assets.ts` mirrors it into `dist/dashboard/` and the consumer's Vite compiles it at *their* build time. Do not try to pre-compile the dashboard with `tsc`.
+- **Two-sided build.** The backend (`src/`) is compiled to `dist/` by `tsc`. The dashboard (`src/dashboard/`) is **shipped as TypeScript source** — `scripts/copy-assets.ts` mirrors it into `dist/dashboard/` and the consumer's Vite compiles it at _their_ build time. Do not try to pre-compile the dashboard with `tsc`.
 
 - **Two `tsconfig`s.** `tsconfig.json` excludes `src/dashboard/**` and `src/gql/**`. The dashboard has its own composite `tsconfig.dashboard.json` (ESNext, `jsx: react-jsx`, `@/gql` and `@/vdb/*` path aliases). `npm run tsc` checks the backend only — type-check the dashboard with `tsc -p tsconfig.dashboard.json --noEmit`.
 
@@ -50,13 +50,13 @@ E2e tests seed from `e2e/fixtures/` and cache compiled data under `e2e/__data__/
 
 ## When you change…
 
-| Change                                            | Then                                                                                          |
-|---|---|
-| `src/api/api-extensions.ts` (GraphQL schema)      | `npm run codegen`                                                                             |
-| `src/entities/**` (columns or relations)          | `npm run codegen`; consumers will need a migration — this repo uses `synchronize: true` in dev only |
-| Dashboard strings (`<Trans>`, `t\`…\``)            | `npm run i18n:extract` (rewrites `src/dashboard/i18n/{en,uk,pl}.po`)                          |
-| `BannerService` (new mutation)                    | Publish a matching `BannerEvent`                                                              |
-| `dev-server/vendure-config.ts`                    | Keep `headlessConfig` aligned — the e2e suite imports it                                      |
+| Change                                       | Then                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/api/api-extensions.ts` (GraphQL schema) | `npm run codegen`                                                                                   |
+| `src/entities/**` (columns or relations)     | `npm run codegen`; consumers will need a migration — this repo uses `synchronize: true` in dev only |
+| Dashboard strings (`<Trans>`, `t\`…\``)      | `npm run i18n:extract` (rewrites `src/dashboard/i18n/{en,uk,pl}.po`)                                |
+| `BannerService` (new mutation)               | Publish a matching `BannerEvent`                                                                    |
+| `dev-server/vendure-config.ts`               | Keep `headlessConfig` aligned — the e2e suite imports it                                            |
 
 ## Commits & releases
 
@@ -73,14 +73,14 @@ E2e tests seed from `e2e/fixtures/` and cache compiled data under `e2e/__data__/
 
 ## Where to look
 
-| Concern                  | File                                            |
-|---|---|
-| Plugin definition        | `src/banner.plugin.ts`                          |
-| Business logic           | `src/service/banner.service.ts`                 |
-| Resolvers                | `src/api/banner-{admin,shop}.resolver.ts`       |
-| GraphQL schema extensions| `src/api/api-extensions.ts`                     |
-| Entities                 | `src/entities/banner{,-section,-section-translation}.entity.ts` |
-| Permissions              | `src/banner-permissions.ts`                     |
-| Event                    | `src/events/banner.event.ts`                    |
-| Dashboard entry          | `src/dashboard/index.tsx`                       |
-| Dashboard fragments      | `src/dashboard/types/fragments.ts`              |
+| Concern                   | File                                                            |
+| ------------------------- | --------------------------------------------------------------- |
+| Plugin definition         | `src/banner.plugin.ts`                                          |
+| Business logic            | `src/service/banner.service.ts`                                 |
+| Resolvers                 | `src/api/banner-{admin,shop}.resolver.ts`                       |
+| GraphQL schema extensions | `src/api/api-extensions.ts`                                     |
+| Entities                  | `src/entities/banner{,-section,-section-translation}.entity.ts` |
+| Permissions               | `src/banner-permissions.ts`                                     |
+| Event                     | `src/events/banner.event.ts`                                    |
+| Dashboard entry           | `src/dashboard/index.tsx`                                       |
+| Dashboard fragments       | `src/dashboard/types/fragments.ts`                              |
