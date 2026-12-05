@@ -102,13 +102,29 @@ describe('validateBannerItems', () => {
         ).not.toThrow();
     });
 
-    it('rejects overlapping windows', () => {
-        expect(() =>
-            validateBannerItems([
-                { bannerId: 1, ...w('2026-11-27T00:00:00Z', '2026-11-30T00:00:00Z') },
-                { bannerId: 2, ...w('2026-11-29T00:00:00Z', '2026-12-02T00:00:00Z') },
-            ]),
-        ).toThrow(/overlapping/);
+    it('accepts back-to-back windows whichever one is listed first', () => {
+        const earlier = { bannerId: 1, ...w('2026-11-27T00:00:00Z', '2026-11-30T00:00:00Z') };
+        const later = { bannerId: 2, ...w('2026-11-30T00:00:00Z', '2026-12-02T00:00:00Z') };
+        expect(() => validateBannerItems([earlier, later])).not.toThrow();
+        expect(() => validateBannerItems([later, earlier])).not.toThrow();
+    });
+
+    it('rejects overlapping windows in either order, naming both banners', () => {
+        const first = { bannerId: 1, ...w('2026-11-27T00:00:00Z', '2026-11-30T00:00:00Z') };
+        const second = { bannerId: 2, ...w('2026-11-29T00:00:00Z', '2026-12-02T00:00:00Z') };
+        expect(() => validateBannerItems([first, second])).toThrow(
+            /Banner 1 and banner 2 have overlapping schedules/,
+        );
+        expect(() => validateBannerItems([second, first])).toThrow(
+            /Banner 1 and banner 2 have overlapping schedules/,
+        );
+    });
+
+    it('rejects a window that contains another one', () => {
+        const outer = { bannerId: 1, ...w('2026-11-01T00:00:00Z', '2026-12-31T00:00:00Z') };
+        const inner = { bannerId: 2, ...w('2026-11-27T00:00:00Z', '2026-11-30T00:00:00Z') };
+        expect(() => validateBannerItems([outer, inner])).toThrow(/overlapping/);
+        expect(() => validateBannerItems([inner, outer])).toThrow(/overlapping/);
     });
 
     it('rejects a window with only one date, or start >= end', () => {
