@@ -74,3 +74,44 @@ export const SAVE_BANNER_CONFIGURATION = gql`
         }
     }
 `;
+
+export const GET_ZONES = gql`
+    query GetZones {
+        zones {
+            items {
+                id
+            }
+        }
+    }
+`;
+
+export const CREATE_CHANNEL = gql`
+    mutation CreateChannel($input: CreateChannelInput!) {
+        createChannel(input: $input) {
+            ... on Channel {
+                id
+                token
+            }
+            ... on ErrorResult {
+                message
+            }
+        }
+    }
+`;
+
+export const GET_BANNER_CONFIGURATION = gql`
+    query GetBannerConfiguration($channelId: ID!) {
+        bannerConfiguration(channelId: $channelId) {
+            id
+            activeItemId
+            items {
+                id
+                position
+                status
+                banner {
+                    id
+                }
+            }
+        }
+    }
+`;
