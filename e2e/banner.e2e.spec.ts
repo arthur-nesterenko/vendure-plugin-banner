@@ -5,6 +5,7 @@ import {
     TestServer,
     SimpleGraphQLClient,
     createTestEnvironment,
+    E2E_DEFAULT_CHANNEL_TOKEN,
 } from '@vendure/testing';
 import { LanguageCode, mergeConfig } from '@vendure/core';
 import path from 'node:path';
@@ -19,6 +20,9 @@ import {
     DELETE_BANNER_SECTION,
     GET_ASSET_LIST,
     SAVE_BANNER_CONFIGURATION,
+    GET_ZONES,
+    CREATE_CHANNEL,
+    GET_BANNER_CONFIGURATION,
 } from './graphql/admin-queries';
 import { GET_ACTIVE_BANNER, GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
 import { CreateBannerInput, BannerSectionInput } from '../src/generated-admin-types';
@@ -640,10 +644,6 @@ describe('Banner configuration (per channel)', () => {
     const active = async () => (await shopClient.query(GET_ACTIVE_BANNER)).activeBanner;
     const hours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
 
-    it('returns null when the channel has no configuration', async () => {
-        expect(await active()).toBeNull();
-    });
-
     it('applies a scheduled override only inside its window, and the admin status agrees with the shop', async () => {
         const general = await createBanner({ name: 'cfg_general' });
         const promo = await createBanner({ name: 'cfg_promo' });
@@ -681,6 +681,7 @@ describe('Banner configuration (per channel)', () => {
         const a = await createBanner({ name: 'cfg_a' });
         const b = await createBanner({ name: 'cfg_b' });
         const w = { startsAt: hours(1), endsAt: hours(3) };
+        await save([{ bannerId: a.id }]);
         await expect(
             save([
                 { bannerId: a.id, ...w },
@@ -688,8 +689,8 @@ describe('Banner configuration (per channel)', () => {
             ]),
         ).rejects.toThrow(/overlapping/);
         await expect(save([{ bannerId: a.id }, { bannerId: a.id }])).rejects.toThrow(/twice/);
-        await expect(save([{ bannerId: '999999' }])).rejects.toThrow();
-        expect((await active()).name).toBe('cfg_promo'); // unchanged from the previous test
+        await expect(save([{ bannerId: '999999' }])).rejects.toThrow(/Banner 999999 does not exist/);
+        expect((await active()).name).toBe('cfg_a'); // the saved list survived every rejected save
     });
 
     it("returns the nested banners' translated sections and their links", async () => {
@@ -702,5 +703,134 @@ describe('Banner configuration (per channel)', () => {
         const [first] = saved.items[0].banner.sections;
         expect(first.title).toBe('Section 1 EN');
         expect(first.product.id).toBe('T_1');
+    });
+});
+
+describe('Banner configuration: channel isolation, deletion, rejected and parallel saves', () => {
+    // Every test creates its own channel(s) and banners, so none depends on another test or on `T_1`.
+    let zoneId: string;
+    let seq = 0;
+    beforeAll(async () => {
+        zoneId = (await adminClient.query(GET_ZONES)).zones.items[0].id;
+    });
+
+    const newChannel = async () => {
+        const code = `banner-test-${++seq}`;
+        const { createChannel } = await adminClient.query(CREATE_CHANNEL, {
+            input: {
+                code,
+                token: code,
+                defaultLanguageCode: LanguageCode.en,
+                pricesIncludeTax: false,
+                currencyCode: 'USD',
+                defaultTaxZoneId: zoneId,
+                defaultShippingZoneId: zoneId,
+            },
+        });
+        expect(createChannel.token).toBe(code);
+        return { id: createChannel.id as string, token: code };
+    };
+    const newBanner = async (label: string) => createBanner({ name: `iso_${++seq}_${label}` });
+    const save = async (channelId: string, items: Array<Record<string, any>>) =>
+        (await adminClient.query(SAVE_BANNER_CONFIGURATION, { input: { channelId, items } }))
+            .saveBannerConfiguration;
+    const adminConfig = async (channelId: string) =>
+        (await adminClient.query(GET_BANNER_CONFIGURATION, { channelId })).bannerConfiguration;
+    const bannerIds = (config: any) => config.items.map((i: any) => i.banner.id);
+    /** The shop `activeBanner` as seen by the channel with this token. */
+    const activeOn = async (token: string) => {
+        shopClient.setChannelToken(token);
+        try {
+            return (await shopClient.query(GET_ACTIVE_BANNER)).activeBanner;
+        } finally {
+            shopClient.setChannelToken(E2E_DEFAULT_CHANNEL_TOKEN);
+        }
+    };
+    const hours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
+
+    it('returns null, not an error, when the channel has no configuration', async () => {
+        const channel = await newChannel();
+        expect(await activeOn(channel.token)).toBeNull();
+    });
+
+    it('keeps each channel configuration separate: another channel (or one with none) never sees it', async () => {
+        const [a, b] = [await newChannel(), await newChannel()];
+        const bannerA = await newBanner('a');
+        const bannerB = await newBanner('b');
+
+        await save(a.id, [{ bannerId: bannerA.id }]);
+        expect((await activeOn(a.token)).id).toBe(bannerA.id);
+        // channel B has no configuration: nothing falls back to channel A's
+        expect(await activeOn(b.token)).toBeNull();
+        expect(await adminConfig(b.id)).toBeNull();
+
+        await save(b.id, [{ bannerId: bannerB.id }]);
+        expect((await activeOn(a.token)).id).toBe(bannerA.id);
+        expect((await activeOn(b.token)).id).toBe(bannerB.id);
+        expect(bannerIds(await adminConfig(a.id))).toEqual([bannerA.id]);
+        expect(bannerIds(await adminConfig(b.id))).toEqual([bannerB.id]);
+    });
+
+    it('falls through to the next banner, then to null, when the live banner is deleted', async () => {
+        const channel = await newChannel();
+        const promo = await newBanner('promo');
+        const general = await newBanner('general');
+        const saved = await save(channel.id, [
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(-1), endsAt: hours(1) },
+        ]);
+        expect((await activeOn(channel.token)).id).toBe(promo.id);
+        expect(saved.activeItemId).toBe(saved.items[1].id);
+
+        const del = (id: string) => adminClient.query(DELETE_BANNER, { input: { id } });
+        expect((await del(promo.id)).deleteBanner).toBe(true);
+        expect((await activeOn(channel.token)).id).toBe(general.id);
+        const afterPromo = await adminConfig(channel.id);
+        expect(bannerIds(afterPromo)).toEqual([general.id]);
+        expect(afterPromo.activeItemId).toBe(afterPromo.items[0].id);
+
+        expect((await del(general.id)).deleteBanner).toBe(true);
+        expect(await activeOn(channel.token)).toBeNull();
+        const afterGeneral = await adminConfig(channel.id);
+        expect(afterGeneral.items).toEqual([]);
+        expect(afterGeneral.activeItemId).toBeNull();
+    });
+
+    it('leaves the saved list and the live banner unchanged when a save is rejected', async () => {
+        const channel = await newChannel();
+        const [a, b] = [await newBanner('a'), await newBanner('b')];
+        await save(channel.id, [
+            { bannerId: a.id },
+            { bannerId: b.id, startsAt: hours(1), endsAt: hours(2) },
+        ]);
+        const before = await adminConfig(channel.id);
+        expect((await activeOn(channel.token)).id).toBe(a.id);
+
+        const sameInstant = hours(1); // one timestamp: two hours(1) calls can differ by a millisecond
+        const rejected: Array<[Array<Record<string, any>>, RegExp]> = [
+            [[{ bannerId: b.id, startsAt: hours(2), endsAt: hours(1) }], /start date must be before/],
+            [[{ bannerId: b.id, startsAt: sameInstant, endsAt: sameInstant }], /start date must be before/],
+            [[{ bannerId: b.id, startsAt: hours(-1) }], /both a start and an end date/],
+            [[{ bannerId: b.id, endsAt: hours(1) }], /both a start and an end date/],
+        ];
+        for (const [items, message] of rejected) {
+            await expect(save(channel.id, [{ bannerId: a.id }, ...items])).rejects.toThrow(message);
+        }
+        // identical item ids prove the rows were not deleted and re-created either
+        expect(await adminConfig(channel.id)).toEqual(before);
+        expect((await activeOn(channel.token)).id).toBe(a.id);
+    });
+
+    // SQLite (sql.js) only exercises the unlocked path: the `pessimistic_write` row lock is applied on
+    // Postgres/MySQL/MariaDB only, so protection against merged concurrent saves needs a Postgres run.
+    it('ends with exactly one of two parallel saves, never a merge of both', async () => {
+        const channel = await newChannel();
+        const [a, b, c] = [await newBanner('a'), await newBanner('b'), await newBanner('c')];
+        const first = [{ bannerId: a.id }, { bannerId: b.id }];
+        const second = [{ bannerId: c.id }];
+        await Promise.all([save(channel.id, first), save(channel.id, second)]);
+
+        const finalIds = bannerIds(await adminConfig(channel.id));
+        expect([[a.id, b.id], [c.id]]).toContainEqual(finalIds);
     });
 });

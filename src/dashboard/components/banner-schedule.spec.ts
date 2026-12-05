@@ -88,6 +88,26 @@ describe('formatRelative', () => {
         expect(formatRelative('2026-11-20T15:00:00Z', now, 'en')).toBe('in 3 hours');
         expect(formatRelative('2026-11-20T12:30:00Z', now, 'en')).toBe('in 30 minutes');
     });
+
+    const inMinutes = (m: number) =>
+        formatRelative(new Date(now.getTime() + m * 60000).toISOString(), now, 'en');
+
+    it('switches from hours to days at exactly 2880 minutes (48 hours)', () => {
+        expect(inMinutes(2879)).toBe('in 48 hours');
+        expect(inMinutes(2880)).toBe('in 2 days');
+        expect(inMinutes(2881)).toBe('in 2 days');
+    });
+
+    it('switches from minutes to hours at exactly 120 minutes', () => {
+        expect(inMinutes(119)).toBe('in 119 minutes');
+        expect(inMinutes(120)).toBe('in 2 hours');
+    });
+
+    // Current behaviour, not a documented intent: a past or current instant is clamped to one minute.
+    it('clamps a past instant to "in 1 minute"', () => {
+        expect(inMinutes(-5)).toBe('in 1 minute');
+        expect(inMinutes(0)).toBe('in 1 minute');
+    });
 });
 
 // Built from local parts, so these tests pass in any time zone.
