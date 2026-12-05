@@ -427,6 +427,48 @@ export type Banner = Node & {
   updatedAt: Scalars['DateTime']['output'];
 };
 
+export type BannerConfiguration = Node & {
+  __typename?: 'BannerConfiguration';
+  /** The item shown on the storefront right now, computed at request time */
+  activeItemId?: Maybe<Scalars['ID']['output']>;
+  channel: Channel;
+  createdAt: Scalars['DateTime']['output'];
+  id: Scalars['ID']['output'];
+  items: Array<BannerConfigurationItem>;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type BannerConfigurationItem = {
+  __typename?: 'BannerConfigurationItem';
+  banner: Banner;
+  endsAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['ID']['output'];
+  position: Scalars['Int']['output'];
+  startsAt?: Maybe<Scalars['DateTime']['output']>;
+  status: BannerConfigurationItemStatus;
+};
+
+export type BannerConfigurationItemInput = {
+  bannerId: Scalars['ID']['input'];
+  endsAt?: InputMaybe<Scalars['DateTime']['input']>;
+  startsAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export enum BannerConfigurationItemStatus {
+  /** Live now, in the default order */
+  ACTIVE = 'ACTIVE',
+  /** The banner itself is disabled */
+  BANNER_DISABLED = 'BANNER_DISABLED',
+  /** Schedule has ended */
+  EXPIRED = 'EXPIRED',
+  /** Eligible, shown when nothing above it applies */
+  QUEUED_FALLBACK = 'QUEUED_FALLBACK',
+  /** Live now because its schedule is open */
+  SCHEDULED_OVERRIDE_ACTIVE = 'SCHEDULED_OVERRIDE_ACTIVE',
+  /** Scheduled for the future */
+  UPCOMING = 'UPCOMING'
+}
+
 export type BannerFilterParameter = {
   _and?: InputMaybe<Array<BannerFilterParameter>>;
   _or?: InputMaybe<Array<BannerFilterParameter>>;
@@ -3240,6 +3282,7 @@ export type Mutation = {
   rotateApiKey: RotateApiKeyResult;
   runPendingSearchIndexUpdates: Success;
   runScheduledTask: Success;
+  saveBannerConfiguration: BannerConfiguration;
   setCustomerForDraftOrder: SetCustomerForDraftOrderResult;
   /** Sets the billing address for a draft Order */
   setDraftOrderBillingAddress: Order;
@@ -3994,6 +4037,11 @@ export type MutationRotateApiKeyArgs = {
 
 export type MutationRunScheduledTaskArgs = {
   id: Scalars['String']['input'];
+};
+
+
+export type MutationSaveBannerConfigurationArgs = {
+  input: SaveBannerConfigurationInput;
 };
 
 
@@ -5600,6 +5648,7 @@ export type Query = {
   /** Get a list of Assets */
   assets: AssetList;
   banner?: Maybe<Banner>;
+  bannerConfiguration?: Maybe<BannerConfiguration>;
   banners: BannerList;
   channel?: Maybe<Channel>;
   channels: ChannelList;
@@ -5721,6 +5770,11 @@ export type QueryAssetsArgs = {
 
 export type QueryBannerArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryBannerConfigurationArgs = {
+  channelId: Scalars['ID']['input'];
 };
 
 
@@ -6286,6 +6340,12 @@ export type Sale = Node & StockMovement & {
   quantity: Scalars['Int']['output'];
   type: StockMovementType;
   updatedAt: Scalars['DateTime']['output'];
+};
+
+export type SaveBannerConfigurationInput = {
+  channelId: Scalars['ID']['input'];
+  /** Ordered list, first is the default. Replaces the stored list. */
+  items: Array<BannerConfigurationItemInput>;
 };
 
 export type ScheduledTask = {

@@ -6,6 +6,10 @@ import { shopApiExtensions, adminApiExtensions } from './api/api-extensions';
 import { Banner } from './entities/banner.entity';
 import { BannerSection } from './entities/banner-section.entity';
 import { BannerSectionTranslation } from './entities/banner-section-translation.entity';
+import { BannerConfiguration } from './entities/banner-configuration.entity';
+import { BannerConfigurationItem } from './entities/banner-configuration-item.entity';
+import { BannerConfigurationService } from './service/banner-configuration.service';
+import { BannerConfigurationAdminResolver } from './api/banner-configuration-admin.resolver';
 import { BannerPermission } from './banner-permissions';
 
 /**
@@ -36,15 +40,15 @@ import { BannerPermission } from './banner-permissions';
  */
 @VendurePlugin({
     imports: [PluginCommonModule],
-    entities: [Banner, BannerSection, BannerSectionTranslation],
-    providers: [BannerService],
+    entities: [Banner, BannerSection, BannerSectionTranslation, BannerConfiguration, BannerConfigurationItem],
+    providers: [BannerService, BannerConfigurationService],
     shopApiExtensions: {
         schema: shopApiExtensions,
         resolvers: [BannerShopResolver],
     },
     adminApiExtensions: {
         schema: adminApiExtensions,
-        resolvers: [BannerAdminResolver],
+        resolvers: [BannerAdminResolver, BannerConfigurationAdminResolver],
     },
     configuration: config => {
         config.authOptions.customPermissions.push(BannerPermission);

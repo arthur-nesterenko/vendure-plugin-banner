@@ -51,3 +51,26 @@ export const GET_ASSET_LIST = gql`
         }
     }
 `;
+
+export const SAVE_BANNER_CONFIGURATION = gql`
+    mutation SaveBannerConfiguration($input: SaveBannerConfigurationInput!) {
+        saveBannerConfiguration(input: $input) {
+            id
+            activeItemId
+            items {
+                id
+                position
+                status
+                banner {
+                    name
+                    sections {
+                        title
+                        product {
+                            id
+                        }
+                    }
+                }
+            }
+        }
+    }
+`;
