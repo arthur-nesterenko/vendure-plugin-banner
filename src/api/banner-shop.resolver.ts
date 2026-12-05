@@ -3,10 +3,19 @@ import { Ctx, RelationPaths, Relations, RequestContext } from '@vendure/core';
 import { QueryBannerArgs } from '../generated-shop-types';
 import { Banner } from '../entities/banner.entity';
 import { BannerService } from '../service/banner.service';
+import { BannerConfigurationService } from '../service/banner-configuration.service';
 
 @Resolver()
 export class BannerShopResolver {
-    constructor(private bannerService: BannerService) {}
+    constructor(
+        private bannerService: BannerService,
+        private configurationService: BannerConfigurationService,
+    ) {}
+
+    @Query()
+    async activeBanner(@Ctx() ctx: RequestContext, @Relations(Banner) relations: RelationPaths<Banner>) {
+        return this.configurationService.findActiveBanner(ctx, relations);
+    }
 
     @Query()
     async banner(

@@ -18,8 +18,9 @@ import {
     DELETE_BANNER,
     DELETE_BANNER_SECTION,
     GET_ASSET_LIST,
+    SAVE_BANNER_CONFIGURATION,
 } from './graphql/admin-queries';
-import { GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
+import { GET_ACTIVE_BANNER, GET_BANNER_BY_NAME, GET_BANNER_SHOP } from './graphql/shop-queries';
 import { CreateBannerInput, BannerSectionInput } from '../src/generated-admin-types';
 
 const sqliteDataDir = path.join(__dirname, '__data__');
@@ -629,5 +630,77 @@ describe('Banner Shop API', () => {
         ).rejects.toThrow();
 
         await expect(shopClient.query(GET_BANNER_SHOP, { id: result.id })).rejects.toThrow();
+    });
+});
+
+describe('Banner configuration (per channel)', () => {
+    const save = async (items: Array<Record<string, any>>) =>
+        (await adminClient.query(SAVE_BANNER_CONFIGURATION, { input: { channelId: 'T_1', items } }))
+            .saveBannerConfiguration;
+    const active = async () => (await shopClient.query(GET_ACTIVE_BANNER)).activeBanner;
+    const hours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
+
+    it('returns null when the channel has no configuration', async () => {
+        expect(await active()).toBeNull();
+    });
+
+    it('applies a scheduled override only inside its window, and the admin status agrees with the shop', async () => {
+        const general = await createBanner({ name: 'cfg_general' });
+        const promo = await createBanner({ name: 'cfg_promo' });
+
+        const before = await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(1), endsAt: hours(2) },
+        ]);
+        expect((await active()).name).toBe('cfg_general');
+        expect(before.items.map((i: any) => i.status)).toEqual(['ACTIVE', 'UPCOMING']);
+
+        const during = await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(-1), endsAt: hours(1) },
+        ]);
+        expect((await active()).name).toBe('cfg_promo');
+        expect(during.activeItemId).toBe(during.items[1].id);
+        expect(during.items.map((i: any) => i.status)).toEqual([
+            'QUEUED_FALLBACK',
+            'SCHEDULED_OVERRIDE_ACTIVE',
+        ]);
+
+        await save([
+            { bannerId: general.id },
+            { bannerId: promo.id, startsAt: hours(-2), endsAt: hours(-1) },
+        ]);
+        expect((await active()).name).toBe('cfg_general');
+
+        // permanent promotion by reordering
+        await save([{ bannerId: promo.id }, { bannerId: general.id }]);
+        expect((await active()).name).toBe('cfg_promo');
+    });
+
+    it('rejects overlapping schedules, duplicates and unknown banners without changing the saved list', async () => {
+        const a = await createBanner({ name: 'cfg_a' });
+        const b = await createBanner({ name: 'cfg_b' });
+        const w = { startsAt: hours(1), endsAt: hours(3) };
+        await expect(
+            save([
+                { bannerId: a.id, ...w },
+                { bannerId: b.id, startsAt: hours(2), endsAt: hours(4) },
+            ]),
+        ).rejects.toThrow(/overlapping/);
+        await expect(save([{ bannerId: a.id }, { bannerId: a.id }])).rejects.toThrow(/twice/);
+        await expect(save([{ bannerId: '999999' }])).rejects.toThrow();
+        expect((await active()).name).toBe('cfg_promo'); // unchanged from the previous test
+    });
+
+    it("returns the nested banners' translated sections and their links", async () => {
+        const [asset] = await getAssets();
+        const [section] = generateBannerSections(asset.id);
+        const banner = await createBanner({
+            input: { name: 'cfg_sections', enabled: true, sections: [{ ...section, productId: 'T_1' }] },
+        });
+        const saved = await save([{ bannerId: banner.id }]);
+        const [first] = saved.items[0].banner.sections;
+        expect(first.title).toBe('Section 1 EN');
+        expect(first.product.id).toBe('T_1');
     });
 });

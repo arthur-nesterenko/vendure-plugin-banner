@@ -3090,6 +3090,8 @@ export type PublicShippingMethod = {
 
 export type Query = {
   __typename?: 'Query';
+  /** The banner to show on the current channel right now, or null. */
+  activeBanner?: Maybe<Banner>;
   /** The active Channel */
   activeChannel: Channel;
   /** The active Customer */
