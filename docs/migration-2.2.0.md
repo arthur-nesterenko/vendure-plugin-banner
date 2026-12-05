@@ -2,9 +2,9 @@
 
 2.2.0 adds two tables. `banner`, `banner_section` and `banner_section_translation` are unchanged.
 
-| Table | Purpose |
-|---|---|
-| `banner_configuration` | One row per channel (`channelId`, unique) |
+| Table                       | Purpose                                                          |
+| --------------------------- | ---------------------------------------------------------------- |
+| `banner_configuration`      | One row per channel (`channelId`, unique)                        |
 | `banner_configuration_item` | Ordered banners (`position`) with optional `startsAt` / `endsAt` |
 
 ## Recommended: let Vendure generate it
